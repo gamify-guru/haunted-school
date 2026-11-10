@@ -22,7 +22,7 @@
   --q:#ffb347; --c:#ff7b8a; --g:#7ee0a8;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#07031a}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#07031a}
 body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s));
   overflow:hidden;border-radius:6px;background:var(--bg);
@@ -229,6 +229,140 @@ body.portrait #s-title h1{font-size:96px}
 body.portrait #s-title .bg{background-position:30% center}
 body.portrait .tcard{min-height:0}
 body.portrait .hide-p{display:none}
+
+/* ================= PHONE MODE (body.m) ================= */
+.mimg,.crit em,#help .hm{display:none}
+body.m #help .hd{display:none}
+body.m #help .hm{display:inline}
+body.nofs #help .fsh{display:none}
+body.m{height:100dvh}
+body.m #stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;transform:none;border-radius:0;box-shadow:none}
+body.m .slide{padding:calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;justify-content:flex-start;transform:translateX(24px)}
+body.m .slide.active{transform:none}
+body.m .slide.prev{transform:translateX(-24px)}
+body.m .in{margin:auto 0;transform:none!important}
+body.m #brand,body.m .hide-p,body.m #printBtn{display:none}
+body.m #hud{position:absolute;left:0;right:0;bottom:0;justify-content:space-between;gap:0;padding:8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  background:rgba(12,5,32,.92);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.m #hud button{width:64px;height:48px;font-size:28px;border-radius:14px;background:rgba(255,209,102,.16);color:var(--gold)}
+body.m #count{font-size:18px}
+body.m #bar{height:4px;top:env(safe-area-inset-top)}
+body.m #help{top:auto;bottom:calc(76px + env(safe-area-inset-bottom));font-size:16px;max-width:92vw;text-align:center}
+body.m #notes{bottom:calc(76px + env(safe-area-inset-bottom));font-size:16px;max-height:40dvh;overflow:auto}
+body.m h1{font-size:44px}
+body.m h2{font-size:36px;line-height:1.18;margin-bottom:14px;letter-spacing:1px;word-spacing:3px}
+body.m .kicker{font-size:16px;letter-spacing:.08em;margin-bottom:6px}
+body.m .lead{font-size:19px;margin-bottom:12px}
+body.m .lead[style*="font-size"]{font-size:19px!important}
+body.m .small{font-size:16px}
+body.m .card{padding:14px 16px;border-radius:16px}
+body.m .card h3{font-size:20px;margin:2px 0 6px}
+body.m .card p,body.m .mech .card p{font-size:16px!important}
+body.m .ico{font-size:32px}
+body.m ul.tight{font-size:16px;padding-left:20px}
+body.m .en{white-space:normal;padding:0 5px}
+body.m .grid2,body.m .grid3,body.m .grid4,body.m .mech,body.m .split,body.m .check,body.m .builder,body.m #finalCard .cols,body.m .plan,body.m .arena{grid-template-columns:1fr!important;gap:12px}
+body.m.land .grid2,body.m.land .mech,body.m.land .check,body.m.land #finalCard .cols,body.m.land .grid4{grid-template-columns:1fr 1fr!important}
+body.m.land .grid3,body.m.land .arena{grid-template-columns:1fr 1fr 1fr!important}
+body.m .split .art{max-width:260px;margin:0 auto}
+body.m.land .split .art{display:none}
+body.m.land .split{grid-template-columns:1fr 200px!important;align-items:start}
+body.m .plan .card{display:flex;gap:14px;align-items:center;text-align:left;padding:10px 14px}
+body.m .plan .n{font-size:40px}
+body.m .plan h3{font-size:19px;margin:0}
+body.m .vs{display:none}
+body.m .fighter{padding:14px}
+body.m .fighter .ico{font-size:40px}
+body.m .fighter h3{font-size:24px}
+body.m .fighter p{font-size:16px}
+body.m .badge{font-size:18px}
+body.m .role{padding:14px 16px;transform:none}
+body.m .role h3{font-size:21px}
+body.m .role p,body.m .role li{font-size:16px}
+body.m .role .stamp{font-size:32px}
+/* polls */
+body.m .poll{gap:10px}
+body.m .prow{grid-template-columns:1fr 62px 48px 48px;grid-template-rows:auto 16px;gap:8px 8px;padding:10px 12px;border-radius:14px}
+body.m .prow.win{transform:none}
+body.m .pname{font-size:18px;white-space:normal;grid-column:1;grid-row:1}
+body.m .ptrack{grid-column:1/-1;grid-row:2;height:16px;border-radius:8px}
+body.m .pnum{font-size:24px;line-height:1}
+body.m .pnum small{font-size:16px}
+body.m .prow button{width:48px;height:48px;font-size:26px;border-radius:12px}
+body.m .pctl{gap:10px}
+body.m .btn{font-size:17px;padding:12px 16px;min-height:48px}
+body.m .ptotal,body.m .hint{font-size:16px}
+body.m .verdict{font-size:20px;min-height:0}
+/* criteria board -> stacked cards */
+body.m .crit,body.m .crit tbody{display:block}
+body.m .crit tr:first-child{display:none}
+body.m .crit tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.04)}
+body.m .crit td{display:block;height:auto;min-height:64px;padding:8px;font-size:16px}
+body.m .crit td.m,body.m .crit td.sum{grid-column:1/-1;min-height:0;font-size:22px}
+body.m .crit td.sum:before{content:"Итог: ";font-size:16px;color:var(--muted)}
+body.m.land .crit tr{grid-template-columns:repeat(4,1fr)}
+body.m .crit em{display:block;font-style:normal;font-size:16px;color:var(--lilac);margin-bottom:4px}
+body.m .cell{display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.m .crit em{order:-1}
+body.m .cell:before{font-size:22px}
+body.m .cell span{font-size:16px}
+/* why cards */
+body.m .why{min-height:0}
+body.m .why .back{position:static;display:none;opacity:1;transform:none}
+body.m .why.open .front{display:none}
+body.m .why.open .back{display:block}
+body.m .why .front{padding-top:0}
+body.m .why .front .ico{font-size:34px}
+body.m .why .front h3{font-size:20px}
+body.m .why .front .tapme{font-size:16px}
+body.m .why .back h3{font-size:20px}
+body.m .why .back p{font-size:16px}
+/* aira */
+body.m .aira{grid-template-columns:1fr;justify-items:center;gap:18px}
+body.m.land .aira{grid-template-columns:140px 1fr}
+body.m .aira img{width:140px;height:140px}
+body.m .bubble{font-size:20px;padding:18px 20px;border-radius:20px}
+body.m .bubble:before{display:none}
+body.m .bubble .script{font-size:34px}
+/* builder */
+body.m .builder h2{font-size:36px!important}
+body.m .step{font-size:17px;padding:8px 12px;min-height:48px}
+body.m .step .n{width:32px;height:32px;font-size:17px}
+body.m .builder .btn{font-size:17px!important;min-height:48px;min-width:48px}
+body.m .tcard{min-height:0;padding:14px 16px}
+body.m .tcard .ttl{font-size:32px;padding-right:90px}
+body.m .slot{grid-template-columns:1fr;gap:2px}
+body.m .slot .lab{font-size:16px;letter-spacing:.03em}
+body.m .slot .val,body.m .slot .ph{font-size:16px}
+body.m .stampok{font-size:26px;right:12px;top:10px;transform:rotate(-8deg)}
+body.m .tcard{overflow:hidden}
+body.m a.link{display:inline-block;padding:10px 0;line-height:1.3}
+/* final card */
+body.m #finalCard{padding:14px 16px}
+body.m #finalCard .ttl{font-size:30px}
+body.m #finalCard .meta,body.m #finalCard h4,body.m #finalCard p,body.m #finalCard li{font-size:16px}
+body.m h2[style*="font-size"]{font-size:36px!important}
+body.m .check .ico{font-size:32px}
+body.m .qr{width:180px;margin:0 auto}
+/* title on phone: full image + text below */
+body.m #s-title{padding:0 0 calc(76px + env(safe-area-inset-bottom));justify-content:flex-start}
+body.m #s-title .bg{display:none}
+body.m .mimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-top:env(safe-area-inset-top)}
+body.m #s-title .in{height:auto;padding:16px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));text-align:center;margin:0}
+body.m #s-title h1{font-size:46px;letter-spacing:1px}
+body.m #s-title .sub{font-size:38px;margin:4px 0 0;letter-spacing:1px}
+body.m #s-title .slogan{font-size:19px;margin-top:16px}
+body.m #s-title .who{font-size:16px;margin-bottom:0}
+body.m .live{top:calc(10px + env(safe-area-inset-top));right:10px;font-size:16px;padding:4px 10px}
+body.m.land #s-title{display:grid;grid-template-columns:55% 1fr;align-items:center;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body.m.land .mimg{margin:0;padding-left:env(safe-area-inset-left)}
+body.m.land #s-title h1{font-size:40px}
+body.m.land #s-title .sub{font-size:32px}
+body.m.land #s-title .slogan{font-size:17px}
+body.m.land .slide{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body.m.land #hud{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+body.m.land #hud button{height:44px}
 @media print{
   body *{visibility:hidden}
   #finalCard,#finalCard *{visibility:visible}
@@ -244,7 +378,7 @@ body.portrait .hide-p{display:none}
 
 <!-- 1 TITLE -->
 <section class="slide" id="s-title" data-notes="Приветствие. «Сегодня не лекция, а эксперимент: одна цель, три механики, решаете вы». Попросите зрителей написать в чат «+», если слышно и видно.">
-  <div class="bg"></div><div class="live">● ЭФИР</div>
+  <div class="bg"></div><img class="mimg" src="img/title-bg.jpg" alt="Стол детектива: фонарь, сундук, карта и лупа"><div class="live">● ЭФИР</div>
   <div class="in">
     <h1>Битва игровых механик</h1>
     <div class="sub">Урок на выживание</div>
@@ -586,21 +720,22 @@ body.portrait .hide-p{display:none}
 <div id="hud"><button id="prevBtn" aria-label="Назад">‹</button><span id="count">1 / 22</span><button id="nextBtn" aria-label="Вперёд">›</button></div>
 </div>
 <div id="notes"></div>
-<div id="help">← → / пробел / клик — листать · F — полный экран · S — заметки · 1 2 3 — голоса</div>
+<div id="help"><span class="hd">← → / пробел / клик — листать<span class="fsh"> · F — полный экран</span> · S — заметки · 1 2 3 — голоса</span><span class="hm">Листайте свайпом ← → или кнопками внизу</span></div>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide')), N=slides.length, cur=0;
   var stage=document.getElementById('stage'), bar=document.getElementById('bar'), count=document.getElementById('count'), notes=document.getElementById('notes');
   function fitSlide(s){
     var inn=s.querySelector('.in'); if(!inn||s.id==='s-title') return;
-    inn.style.transform='';
+    inn.style.transform=''; if(document.body.classList.contains('m')) return;
     var cs=getComputedStyle(s), ah=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom), aw=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     var k=Math.min(1, ah/inn.scrollHeight, aw/inn.scrollWidth);
     if(k<1) inn.style.transform='scale('+(k*0.99).toFixed(3)+')';
   }
   function fitAll(){slides.forEach(fitSlide)}
   function fit(){
-    var w=window.innerWidth,hh=window.innerHeight, portrait=hh>w*1.1;
+    var de=document.documentElement, w=de.clientWidth||window.innerWidth,hh=de.clientHeight||window.innerHeight, phone=Math.min(w,hh)<560, portrait=!phone&&hh>w*1.1;
+    document.body.classList.toggle('m',phone); document.body.classList.toggle('land',phone&&w>hh);
     document.body.classList.toggle('portrait',portrait);
     var W=portrait?720:1280,H=portrait?1280:720;
     stage.style.setProperty('--s',Math.min(w/W,hh/H)); fitAll();
@@ -611,6 +746,7 @@ body.portrait .hide-p{display:none}
     document.body.classList.toggle('first',n===0); cur=n; bar.style.width=((n+1)/N*100)+'%'; count.textContent=(n+1)+' / '+N;
     notes.innerHTML='<b>'+(n+1)+'.</b> '+(slides[n].getAttribute('data-notes')||'');
     if(!fromHash && location.hash!=='#'+(n+1)) history.replaceState(null,'','#'+(n+1));
+    if(slides[n].scrollTop) slides[n].scrollTop=0;
     updSummary(); fitSlide(slides[n]);
   }
   function fromHash(){var m=parseInt((location.hash||'').replace(/\D/g,''),10);go(isNaN(m)?0:m-1,true);}
@@ -680,7 +816,7 @@ body.portrait .hide-p{display:none}
   document.getElementById('copyBtn').onclick=function(){
     var b=this, t=document.getElementById('finalCard').innerText.replace(/\n{3,}/g,'\n\n');
     function ok(){b.textContent='✅ Скопировано';b.classList.add('copied');setTimeout(function(){b.textContent='📋 Скопировать';b.classList.remove('copied')},2000)}
-    function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok()}
+    function fb(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,t.length)}catch(e){}var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(r)ok();else{b.textContent='Выделите текст карточки вручную';setTimeout(function(){b.textContent='📋 Скопировать'},2500)}}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
     b.blur();
   };
@@ -700,8 +836,10 @@ body.portrait .hide-p{display:none}
   window.addEventListener('hashchange',fromHash);
   window.addEventListener('resize',fit);
   var touchX=null,touchY=null,swiped=false;
+  var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
   document.addEventListener('click',function(e){
     if(swiped){swiped=false;return;}
+    if(coarse||document.body.classList.contains('m')) return; // на телефоне листаем только свайпом и кнопками
     if(e.target.closest('button,a,input,textarea,.why,.cell,.prow,.tcard,#finalCard,#notes,.role')) return;
     if(window.getSelection && String(window.getSelection()).length) return;
     (e.clientX<window.innerWidth*0.25)?prev():next();
@@ -709,11 +847,17 @@ body.portrait .hide-p{display:none}
   document.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
   document.addEventListener('touchend',function(e){
     if(touchX===null)return; var dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;setTimeout(function(){swiped=false},400);dx<0?next():prev();}
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6){swiped=true;setTimeout(function(){swiped=false},400);dx<0?next():prev();}
     touchX=null;
   },{passive:true});
   document.getElementById('prevBtn').onclick=function(){prev();this.blur()};
   document.getElementById('nextBtn').onclick=function(){next();this.blur()};
+  /* labels for stacked criteria board on phones */
+  var heads=[].map.call(document.querySelectorAll('#crit tr:first-child th'),function(th){return th.textContent});
+  [].forEach.call(document.querySelectorAll('#crit tr'),function(tr){[].forEach.call(tr.children,function(td,i){if(td.classList.contains('cell')){var em=document.createElement('em');em.textContent=heads[i];td.insertBefore(em,td.firstChild);}})});
+  /* builder: on phones scroll the filled slot into view */
+  steps.forEach(function(b){b.addEventListener('click',function(){if(!document.body.classList.contains('m'))return;var sl=tcard.querySelector('.slot[data-s="'+b.getAttribute('data-s')+'"]');if(sl.classList.contains('on'))setTimeout(function(){sl.scrollIntoView({block:'nearest',behavior:'smooth'})},60);})});
+  if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)) document.body.classList.add('nofs');
   window.deck={go:go,get cur(){return cur},N:N,fitAll:fitAll};
   fit(); fromHash();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitAll);
