@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Битва игровых механик. Урок на выживание — «Геймификация без фантика»</title>
+<meta name="theme-color" content="#140b30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%94%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/eskal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/title-bg.jpg">
+<style>
+/* Eskal Font4You — font4you.in.ua, free font (see README) */
+@font-face{font-family:"Eskal";src:url(fonts/eskal.woff2) format("woff2"),url(fonts/eskal.ttf) format("truetype");font-display:swap}
+:root{
+  --bg:#140b30; --card:rgba(48,26,98,.82); --card2:rgba(70,40,140,.9); --line:rgba(255,209,102,.28);
+  --violet:#8b5cf6; --lilac:#d6c8ff; --orange:#ff8a1f; --candle:#ffb347; --gold:#ffd166;
+  --text:#fbf7ff; --muted:#d3c8ef; --ok:#7ee0a8; --mid:#ffd166; --no:#ff7b8a; --s:1;
+  --q:#ffb347; --c:#ff7b8a; --g:#7ee0a8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#07031a}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s));
+  overflow:hidden;border-radius:6px;background:var(--bg);
+  background-image:
+   radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.6),transparent),
+   radial-gradient(1.5px 1.5px at 64% 9%,rgba(255,255,255,.45),transparent),
+   radial-gradient(1px 1px at 82% 31%,rgba(255,255,255,.5),transparent),
+   radial-gradient(1px 1px at 91% 83%,rgba(255,255,255,.4),transparent),
+   radial-gradient(ellipse at 8% 0%,rgba(139,92,246,.38),transparent 55%),
+   radial-gradient(ellipse at 100% 100%,rgba(255,150,40,.16),transparent 50%),
+   radial-gradient(ellipse at 50% 120%,rgba(255,209,102,.08),transparent 60%);
+  box-shadow:0 0 80px rgba(0,0,0,.6)}
+body.portrait #stage{width:720px;height:1280px}
+#bar{position:absolute;left:0;top:0;height:6px;width:0;background:linear-gradient(90deg,var(--violet),var(--orange),var(--gold));z-index:30;transition:width .4s}
+#hud{position:absolute;right:20px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--muted)}
+#hud button{width:40px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:var(--text);font-size:20px;cursor:pointer}
+#hud button:hover{background:rgba(255,255,255,.18)}
+#brand{position:absolute;left:24px;bottom:20px;z-index:30;font-size:16px;font-weight:700;color:rgba(214,204,243,.6)}
+.slide{position:absolute;inset:0;padding:48px 64px 70px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s,transform .45s,visibility 0s .45s;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s,visibility 0s}
+.slide.prev{transform:translateX(-40px)}
+.in{width:100%;transform-origin:50% 50%}
+.slide.active .pop{animation:pop .55s both}
+.slide.active .pop:nth-child(2){animation-delay:.08s}.slide.active .pop:nth-child(3){animation-delay:.16s}.slide.active .pop:nth-child(4){animation-delay:.24s}.slide.active .pop:nth-child(5){animation-delay:.32s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+h1,h2,.script{font-family:Eskal,"Marck Script",cursive;font-weight:400;margin:0;letter-spacing:.5px}
+h1{font-size:104px;line-height:1.05;color:var(--gold);text-shadow:0 0 24px rgba(255,160,50,.55),0 4px 18px rgba(0,0,0,.8)}
+h2{font-size:76px;line-height:1.08;margin-bottom:22px;color:var(--gold);text-shadow:0 0 20px rgba(255,160,50,.35),0 3px 12px rgba(0,0,0,.6)}
+.kicker{font-size:19px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--candle);margin-bottom:8px}
+.lead{font-size:31px;line-height:1.35;margin:0 0 18px;font-weight:600}
+.small{font-size:22px;color:var(--muted);font-weight:600;line-height:1.4}
+.g{color:var(--gold)}.o{color:var(--candle)}.l{color:var(--lilac)}.okc{color:var(--ok)}.noc{color:var(--no)}
+p{margin:0}
+b{font-weight:900}
+.en{font-weight:800;color:#fff;background:rgba(139,92,246,.28);border-radius:8px;padding:0 8px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 26px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.split{display:grid;grid-template-columns:1fr 400px;gap:44px;align-items:center}
+.art img{width:100%;border-radius:24px;display:block;box-shadow:0 0 0 3px rgba(255,209,102,.35),0 18px 50px rgba(0,0,0,.55)}
+.row{display:flex;gap:18px;align-items:center}
+.ico{font-size:44px;line-height:1}
+.card h3{margin:6px 0 8px;font-size:30px;font-weight:900}
+.card p{font-size:23px;line-height:1.38;color:var(--muted);font-weight:600}
+.btn{font:inherit;font-weight:900;font-size:22px;border:0;border-radius:14px;padding:12px 22px;cursor:pointer;color:#1b0e3a;background:linear-gradient(180deg,#ffe08a,#ffb347);box-shadow:0 6px 0 #b86a12,0 10px 24px rgba(0,0,0,.35);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b86a12}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--text);box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+.chip{display:inline-block;font-size:19px;font-weight:900;padding:6px 14px;border-radius:999px;background:rgba(255,209,102,.16);color:var(--gold);border:1px solid var(--line);margin:0 8px 8px 0}
+/* title */
+#s-title{padding:0;justify-content:flex-start}
+#s-title .bg{position:absolute;inset:0;background:url(img/title-bg.jpg) center/cover no-repeat}
+#s-title .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,4,34,.82) 0%,rgba(14,4,34,.25) 38%,rgba(14,4,34,0) 60%,rgba(14,4,34,.85) 100%)}
+#s-title .in{position:relative;padding:34px 56px;height:100%;display:flex;flex-direction:column}
+#s-title h1{font-size:106px}
+#s-title .sub{font-family:Eskal,cursive;font-size:84px;color:#fff4e1;margin:0 0 0 280px;text-shadow:0 0 22px rgba(255,160,50,.6),0 3px 12px rgba(0,0,0,.85)}
+#s-title .slogan{margin-top:auto;font-size:32px;font-weight:900;color:var(--lilac);text-shadow:0 2px 10px #000;text-align:center}
+#s-title .who{font-size:20px;font-weight:700;color:var(--muted);text-align:center;margin-top:8px;margin-bottom:22px}
+.live{position:absolute;right:28px;top:28px;font-weight:900;font-size:18px;letter-spacing:.12em;background:#e5304f;color:#fff;border-radius:10px;padding:6px 14px;box-shadow:0 0 20px rgba(229,48,79,.6)}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:8px}
+.plan .card{padding:18px;text-align:center}
+.plan .n{font-family:Eskal,cursive;font-size:58px;color:var(--gold);line-height:1}
+.plan h3{font-size:24px}.plan p{font-size:19px}
+/* fighters */
+.arena{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:stretch;gap:8px}
+.vs{align-self:center;text-align:center;font-family:Eskal,cursive;font-size:56px;color:var(--orange);text-shadow:0 0 18px rgba(255,138,31,.7)}
+.fighter{position:relative;border-radius:24px;padding:22px;text-align:center;background:linear-gradient(180deg,rgba(80,46,160,.9),rgba(32,16,72,.95));border:2px solid var(--fc);box-shadow:0 0 30px color-mix(in srgb,var(--fc) 35%,transparent)}
+.fighter .ico{font-size:66px}
+.fighter h3{font-size:34px;margin:8px 0 4px;color:var(--fc)}
+.fighter p{font-size:21px;color:var(--muted);font-weight:600;line-height:1.35}
+.hp{height:12px;border-radius:8px;background:rgba(255,255,255,.12);margin:14px 0 4px;overflow:hidden}
+.hp i{display:block;height:100%;width:100%;background:var(--fc)}
+.fq{--fc:var(--q)}.fc{--fc:var(--c)}.fg{--fc:var(--g)}
+/* mechanic detail */
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mech .card p{font-size:22px}
+.badge{display:inline-flex;align-items:center;gap:12px;font-weight:900;font-size:24px;color:var(--fc);margin-bottom:6px}
+.risk{border-color:rgba(255,123,138,.5);background:rgba(90,20,50,.55)}
+.risk h3{color:var(--no)}
+ul.tight{margin:6px 0 0;padding-left:26px;font-size:22px;line-height:1.4;color:var(--muted);font-weight:600}
+ul.tight li{margin:3px 0}
+/* role cards */
+.role{border-radius:20px;padding:20px 24px;background:#f6ecd6;color:#2a1a10;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:rotate(-1deg);position:relative}
+.role.b{transform:rotate(1.2deg);background:#e9e2ff;color:#1c1240}
+.role h3{font-size:28px;margin:0 0 8px;font-weight:900}
+.role p,.role li{font-size:21px;line-height:1.35;font-weight:700}
+.role ul{margin:4px 0 0;padding-left:22px}
+.role .stamp{position:absolute;right:16px;top:12px;font-family:Eskal,cursive;font-size:44px;color:#b3261e;opacity:.75}
+/* criteria table */
+.crit{width:100%;border-collapse:separate;border-spacing:8px}
+.crit th{font-size:21px;font-weight:900;color:var(--lilac);padding:6px;text-align:center;line-height:1.2}
+.crit th:first-child{text-align:left}
+.crit td{background:rgba(255,255,255,.07);border-radius:14px;height:66px;text-align:center;font-size:24px;font-weight:900}
+.crit td.m{background:none;text-align:left;font-size:27px;color:var(--fc)}
+.cell{cursor:pointer;position:relative;transition:background .3s}
+.cell:before{content:"?";color:rgba(255,255,255,.35);font-size:28px}
+.cell.on:before{content:none}
+.cell span{display:none;font-size:20px;font-weight:800}
+.cell.on span{display:inline}
+.cell.on.ok{background:rgba(126,224,168,.22)}.cell.on.mid{background:rgba(255,209,102,.2)}.cell.on.no{background:rgba(255,123,138,.22)}
+.cell.on.ok span{color:var(--ok)}.cell.on.mid span{color:var(--mid)}.cell.on.no span{color:var(--no)}
+td.sum{font-size:30px;color:var(--gold);background:rgba(255,209,102,.1)}
+/* polls */
+.poll{display:flex;flex-direction:column;gap:16px}
+.prow{display:grid;grid-template-columns:350px 1fr 96px 56px 56px;gap:12px;align-items:center;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid transparent;transition:border-color .3s,background .3s,transform .3s}
+.pname{font-size:27px;white-space:nowrap;font-weight:900;color:var(--fc)}
+.ptrack{height:40px;border-radius:12px;background:rgba(255,255,255,.1);overflow:hidden}
+.pfill{height:100%;width:0;background:linear-gradient(90deg,color-mix(in srgb,var(--fc) 60%,#000),var(--fc));border-radius:12px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.pnum{font-size:38px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.pnum small{display:block;font-size:16px;color:var(--muted)}
+.prow button{width:56px;height:52px;border-radius:14px;border:0;font-size:32px;font-weight:900;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+.prow button.pp{background:var(--fc);color:#1b0e3a}
+.prow.win{border-color:var(--gold);background:rgba(255,209,102,.14);transform:scale(1.02)}
+.prow.win .pname:after{content:" 👑"}
+.prow.lose{opacity:.55}
+.pctl{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ptotal{font-size:22px;font-weight:800;color:var(--muted)}
+.verdict{font-size:28px;font-weight:900;color:var(--gold);min-height:38px}
+.hint{font-size:19px;color:var(--muted);font-weight:700}
+.kbd{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:0 7px;font-size:16px}
+/* why cards */
+.why{cursor:pointer;min-height:190px;position:relative;perspective:900px}
+.why .face{transition:opacity .35s,transform .35s}
+.why .back{position:absolute;inset:22px 26px;opacity:0;transform:translateY(10px)}
+.why.open .front{opacity:0;transform:translateY(-10px)}
+.why.open .back{opacity:1;transform:none}
+.why .front{text-align:center;padding-top:14px}
+.why .front .ico{font-size:52px}
+.why .front h3{font-size:27px}
+.why .front .tapme{font-size:18px;color:var(--candle);font-weight:900}
+.why .back h3{color:var(--no);font-size:25px;margin:0 0 6px}
+.why .back p{font-size:21px;color:var(--text)}
+.why.open{background:rgba(90,20,50,.6);border-color:rgba(255,123,138,.5)}
+/* fix */
+.fix .card h3 .x{color:var(--no);text-decoration:line-through;text-decoration-thickness:3px}
+.arrow{color:var(--ok)}
+/* aira bubble */
+.aira{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center}
+.aira img{width:240px;height:240px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px var(--gold),0 0 50px rgba(255,170,60,.45)}
+.bubble{position:relative;background:#fff6e5;color:#24123f;border-radius:30px;padding:30px 36px;font-size:34px;font-weight:800;line-height:1.35;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+.bubble:before{content:"";position:absolute;left:-26px;top:50%;margin-top:-18px;border:18px solid transparent;border-right:26px solid #fff6e5;border-left:0}
+.bubble .script{font-size:52px;color:#7a3cff;display:block;margin-bottom:6px}
+/* builder */
+.builder{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{font:inherit;text-align:left;font-size:23px;font-weight:900;padding:14px 18px;border-radius:16px;border:2px dashed rgba(255,209,102,.45);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;display:flex;gap:12px;align-items:center;transition:.25s}
+.step .n{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,209,102,.18);color:var(--gold);font-size:20px}
+.step.next{border-style:solid;border-color:var(--gold);box-shadow:0 0 22px rgba(255,209,102,.35)}
+.step.done{border-style:solid;border-color:rgba(126,224,168,.6);background:rgba(126,224,168,.12)}
+.step.done .n{background:var(--ok);color:#10361f}
+.tcard{position:relative;background:#f7eedb;color:#2a1a10;border-radius:22px;padding:20px 26px;box-shadow:0 18px 50px rgba(0,0,0,.5);min-height:520px}
+.tcard .ttl{font-family:Eskal,cursive;font-size:46px;color:#6b2fd6;line-height:1;margin-bottom:8px}
+.slot{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-top:1px dashed rgba(60,30,10,.25);align-items:start}
+.slot .lab{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#9a5a14;padding-top:3px}
+.slot .val{font-size:19px;font-weight:700;line-height:1.35}
+.slot .ph{color:rgba(60,30,10,.35);font-weight:800;font-size:19px}
+.slot .val{display:none}
+.slot.on .val{display:block;animation:pop .45s both}
+.slot.on .ph{display:none}
+.slot .en{background:rgba(107,47,214,.14);color:#4a1fa8}
+.stampok{position:absolute;right:20px;top:14px;font-family:Eskal,cursive;font-size:40px;color:#1d8a4b;border:3px solid #1d8a4b;border-radius:12px;padding:0 12px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:.4s}
+.tcard.complete .stampok{opacity:.85;transform:rotate(-8deg) scale(1)}
+/* final card */
+#finalCard{background:#f7eedb;color:#2a1a10;border-radius:22px;padding:20px 30px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#finalCard .ttl{font-family:Eskal,cursive;font-size:48px;color:#6b2fd6;line-height:1}
+#finalCard .meta{font-size:18px;font-weight:800;color:#9a5a14;margin:4px 0 8px}
+#finalCard .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+#finalCard h4{margin:6px 0 2px;font-size:17px;text-transform:uppercase;letter-spacing:.06em;color:#9a5a14}
+#finalCard p,#finalCard li{font-size:18px;font-weight:700;line-height:1.35}
+#finalCard ul{margin:0;padding-left:20px}
+#finalCard .en{background:rgba(107,47,214,.14);color:#4a1fa8;white-space:normal}
+.copied{background:linear-gradient(180deg,#a7f3c8,#59c98b)!important}
+/* checklist */
+.check{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.check .card{display:flex;gap:18px;align-items:flex-start}
+.check .ico{font-size:46px}
+/* qr */
+.qr{background:#fff;border-radius:20px;padding:10px;box-shadow:0 0 0 4px var(--gold),0 16px 40px rgba(0,0,0,.5);width:230px}
+.qr img{display:block;width:100%;image-rendering:pixelated}
+a.link{color:var(--gold);font-weight:900;text-decoration:none;border-bottom:2px solid rgba(255,209,102,.4)}
+/* notes / help */
+#notes{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(960px,94vw);background:rgba(10,4,28,.94);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:18px;line-height:1.45;color:#f3eaff;z-index:50;display:none}
+#notes.on{display:block}
+#help{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:rgba(10,4,28,.85);padding:8px 16px;border-radius:12px;font-size:15px;color:var(--muted);z-index:50;opacity:0;transition:opacity .5s;pointer-events:none}
+#help.on{opacity:1}
+/* portrait */
+body.portrait .slide{padding:60px 40px 90px}
+body.portrait .grid2,body.portrait .grid3,body.portrait .mech,body.portrait .split,body.portrait .check,body.portrait .builder,body.portrait #finalCard .cols{grid-template-columns:1fr}
+body.portrait .grid4{grid-template-columns:1fr 1fr}
+body.portrait .plan{grid-template-columns:1fr;gap:10px}
+body.portrait .plan .card{display:flex;gap:16px;align-items:center;text-align:left}
+body.portrait .arena{grid-template-columns:1fr}
+body.portrait .vs{font-size:44px}
+body.portrait .split .art{max-width:340px;margin:0 auto}
+body.portrait .aira{grid-template-columns:1fr;justify-items:center}
+body.portrait .bubble:before{display:none}
+body.portrait .prow{grid-template-columns:1fr 80px 56px 56px}
+body.portrait .pname{white-space:normal}
+body.first #brand{display:none}
+body.portrait .prow .ptrack{grid-column:1/-1;grid-row:2}
+body.portrait #s-title .sub{margin-left:0}
+body.portrait #s-title h1{font-size:96px}
+body.portrait #s-title .bg{background-position:30% center}
+body.portrait .tcard{min-height:0}
+body.portrait .hide-p{display:none}
+@media print{
+  body *{visibility:hidden}
+  #finalCard,#finalCard *{visibility:visible}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{transform:none!important;position:static;width:auto;height:auto;box-shadow:none;background:#fff}
+  #finalCard{position:fixed;left:0;top:0;width:100%;box-shadow:none;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bar"></div>
+
+<!-- 1 TITLE -->
+<section class="slide" id="s-title" data-notes="Приветствие. «Сегодня не лекция, а эксперимент: одна цель, три механики, решаете вы». Попросите зрителей написать в чат «+», если слышно и видно.">
+  <div class="bg"></div><div class="live">● ЭФИР</div>
+  <div class="in">
+    <h1>Битва игровых механик</h1>
+    <div class="sub">Урок на выживание</div>
+    <p class="slogan">Три механики. Одна учебная цель. Кто останется в игре?</p>
+    <p class="who">Юлия · «Геймификация без фантика» · t.me/game_kwest</p>
+  </div>
+</section>
+
+<!-- 2 FORMAT -->
+<section class="slide" data-notes="Объясните формат: это методический эксперимент, а не лекция. Зрители голосуют в чате цифрами 1, 2, 3 — вы считаете кнопками.">
+ <div class="in">
+  <div class="kicker">Формат эфира</div>
+  <h2>Не лекция. Эксперимент в прямом эфире</h2>
+  <div class="plan">
+    <div class="card pop"><div class="n">1</div><div><h3>Урок на выживание</h3><p>Учебная цель и три игровых решения</p></div></div>
+    <div class="card pop"><div class="n">2</div><div><h3>Битва</h3><p>Квест, соревнование, инфо&shy;разрыв</p></div></div>
+    <div class="card pop"><div class="n">3</div><div><h3>Голосуем</h3><p>Вы решаете в чате</p></div></div>
+    <div class="card pop"><div class="n">4</div><div><h3>Разбор проигравших</h3><p>Почему красивое не сработало</p></div></div>
+    <div class="card pop"><div class="n">5</div><div><h3>Рабочий вариант</h3><p>Собираем задание вместе</p></div></div>
+  </div>
+  <p class="lead" style="margin-top:26px">Вы не слушатели, а <span class="g">жюри</span>: решения на каждом этапе принимает чат.</p>
+ </div>
+</section>
+
+<!-- 3 WARMUP POLL -->
+<section class="slide" data-notes="Разминка: «Пишите в чат 1, 2 или 3 — кто победит, по-вашему?» Кликайте + за каждый голос (или клавиши 1/2/3, Shift — минус). Запомним прогноз и сравним в конце.">
+ <div class="in">
+  <div class="kicker">Разминка · пишите в чат 1, 2 или 3</div>
+  <h2>Какая механика, по-вашему, победит?</h2>
+  <div class="poll" data-poll="warm">
+    <div class="prow fq" data-k="q"><div class="pname">1 · 🗝️ Квест</div><div class="ptrack"><div class="pfill"></div></div><div class="pnum">0</div><button class="pm" aria-label="минус">−</button><button class="pp" aria-label="плюс">+</button></div>
+    <div class="prow fc" data-k="c"><div class="pname">2 · 🏁 Соревнование</div><div class="ptrack"><div class="pfill"></div></div><div class="pnum">0</div><button class="pm" aria-label="минус">−</button><button class="pp" aria-label="плюс">+</button></div>
+    <div class="prow fg" data-k="g"><div class="pname">3 · 🧩 Инфо&shy;разрыв</div><div class="ptrack"><div class="pfill"></div></div><div class="pnum">0</div><button class="pm" aria-label="минус">−</button><button class="pp" aria-label="плюс">+</button></div>
+    <div class="pctl"><button class="btn reveal">🔮 Показать прогноз чата</button><button class="btn ghost reset">↺ Сброс</button><span class="ptotal">Голосов: 0</span></div>
+    <div class="verdict"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 RULES -->
+<section class="slide" data-notes="Правила честной битвы: одна цель, одни и те же 4 критерия для всех. Победит не самая красивая механика, а та, что запускает учебное действие.">
+ <div class="in split">
+  <div>
+   <div class="kicker">Правила эксперимента</div>
+   <h2>Честная битва</h2>
+   <div class="grid2" style="gap:14px">
+     <div class="card pop"><h3>🎯 Одна цель</h3><p>Все механики решают одну и ту же учебную задачу</p></div>
+     <div class="card pop"><h3>⚖️ Одни критерии</h3><p>Четыре вопроса — для каждого бойца</p></div>
+     <div class="card pop"><h3>🗳️ Решает чат</h3><p>Голосуем цифрами 1, 2, 3</p></div>
+     <div class="card pop"><h3>🔍 Без фантика</h3><p>Красиво ≠ работает. Проверяем действие ученика</p></div>
+   </div>
+  </div>
+  <div class="art pop"><img src="img/aira-detective.jpg" alt="Айра с лупой"></div>
+ </div>
+</section>
+
+<!-- 5 GOAL -->
+<section class="slide" data-notes="Озвучьте цель. Подчеркните: цель — не «знать правило», а использовать его в ситуации — договориться и предсказать последствия.">
+ <div class="in">
+  <div class="kicker">Раунд 1 · Урок на выживание</div>
+  <h2>Учебная цель</h2>
+  <div class="card pop" style="padding:28px 34px;border-color:rgba(255,209,102,.6)">
+    <p class="lead" style="font-size:36px;margin:0">Ученик использует <span class="g">First Conditional</span>, чтобы <b>договориться</b> и <b>предсказать последствия</b> в реальной ситуации.</p>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card pop"><h3>Форма</h3><p style="font-size:28px;color:#fff"><span class="en">If</span> + Present Simple, <span class="en">will</span> + V</p><p style="margin-top:10px">A2–B1 · подростки и взрослые</p></div>
+    <div class="card pop"><h3>Как звучит в жизни</h3><p style="font-size:25px;color:#fff">«If you give me the rope, I’ll share my water.»</p><p style="font-size:25px;color:#fff;margin-top:6px">«If we stay on the beach, the tide will get us.»</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 CRITERIA -->
+<section class="slide" data-notes="Четыре критерия, по которым судим. Спросите чат: какой из них чаще всего проваливается в «красивых» играх?">
+ <div class="in">
+  <div class="kicker">Как поймём, что цель достигнута</div>
+  <h2>Четыре вопроса судьи</h2>
+  <div class="grid4">
+    <div class="card pop"><div class="ico">🧠</div><h3>Думает?</h3><p>Ученик принимает решение, а не угадывает и не копирует</p></div>
+    <div class="card pop"><div class="ico">🗣️</div><h3>Язык?</h3><p>Сам строит фразы с <b>if… will…</b>, а не только узнаёт их</p></div>
+    <div class="card pop"><div class="ico">👥</div><h3>Все?</h3><p>Работает каждый, а не самый быстрый в команде</p></div>
+    <div class="card pop"><div class="ico">💬</div><h3>Причина говорить?</h3><p>Без английского задачу не решить</p></div>
+  </div>
+  <p class="lead pop" style="margin-top:24px;text-align:center">Нужное учебное действие: <span class="g">сказать «If…, I will…», чтобы чего-то добиться</span></p>
+ </div>
+</section>
+
+<!-- 7 ARENA -->
+<section class="slide" data-notes="Представляем трёх бойцов. Коротко: что обещает каждый. Подробности — на следующих слайдах.">
+ <div class="in">
+  <div class="kicker">Раунд 2 · Битва</div>
+  <h2>На арене три бойца</h2>
+  <div class="arena">
+    <div class="fighter fq pop"><div class="ico">🗝️</div><h3>Квест</h3><p>Загадки, станции, замки. Обещает: азарт и погружение</p><div class="hp"><i></i></div></div>
+    <div class="vs">vs</div>
+    <div class="fighter fc pop"><div class="ico">🏁</div><h3>Соревнование</h3><p>Гонка команд на скорость. Обещает: энергию и драйв</p><div class="hp"><i></i></div></div>
+    <div class="vs">vs</div>
+    <div class="fighter fg pop"><div class="ico">🧩</div><h3>Инфо&shy;разрыв</h3><p>У каждого своя половина информации. Обещает: настоящий разговор</p><div class="hp"><i></i></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 QUEST -->
+<section class="slide" data-notes="Опишите квест как реальную активность. Спросите: «Кто проводил такой? Что делали ученики на самом деле?»">
+ <div class="in">
+  <div class="badge fq">🗝️ Боец 1 · Квест</div>
+  <h2>«Побег из заброшенной школы»</h2>
+  <div class="mech">
+    <div class="card pop"><h3>Как устроено</h3>
+      <ul class="tight"><li>5 станций, на каждой — загадка и кодовый замок</li><li>Задание: выбрать форму — <span class="en">If it rains, we (stay / will stay)…</span></li><li>Правильный ответ → буква кода → следующая дверь</li><li>Кто первым откроет сундук — выбрался</li></ul></div>
+    <div class="card risk pop"><h3>⚠️ Риск</h3>
+      <ul class="tight"><li>Решают шифры, а не языковую задачу</li><li>Язык — галочка в выборе формы, не речь</li><li>Обсуждают по-русски</li><li>Один лидер ведёт, остальные идут следом</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 COMPETITION -->
+<section class="slide" data-notes="Соревнование: быстро, шумно, весело. Спросите: «Кто говорил в последней такой гонке? Сколько человек?»">
+ <div class="in">
+  <div class="badge fc">🏁 Боец 2 · Соревнование</div>
+  <h2>«Гонка условий»</h2>
+  <div class="mech">
+    <div class="card pop"><h3>Как устроено</h3>
+      <ul class="tight"><li>Команды получают разрезанные половинки фраз: <span class="en">If you miss the bus…</span> / <span class="en">…you’ll be late.</span></li><li>Кто быстрее соберёт 10 пар — получает очки</li><li>Финал: «хлопни и закончи фразу» у доски</li></ul></div>
+    <div class="card risk pop"><h3>⚠️ Риск</h3>
+      <ul class="tight"><li>Побеждают быстрые — остальные молчат</li><li>Поощряет угадывание по шаблону</li><li>Язык — узнавание, а не построение фразы</li><li>Слабые теряют интерес после первого проигрыша</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 INFO GAP -->
+<section class="slide" data-notes="Информационный разрыв в сюжете «Остров»: у пары разные карточки, без обмена не выжить. Подчеркните: говорить нужно, чтобы получить ресурс.">
+ <div class="in">
+  <div class="badge fg">🧩 Боец 3 · Информационный разрыв</div>
+  <h2>«Остров выживших»</h2>
+  <div class="mech">
+    <div class="card pop"><h3>Как устроено</h3>
+      <ul class="tight"><li>Пары после кораблекрушения. До заката — план и обмен ресурсами</li><li>У A и B разные карточки: что есть, что нужно, что известно об острове</li><li>Договариваться можно только так: <span class="en">If you…, I will…</span></li><li>В конце — общий план выживания</li></ul></div>
+    <div class="card risk pop" style="border-color:rgba(255,209,102,.45);background:rgba(80,60,20,.45)"><h3 style="color:var(--gold)">⚠️ Честно: риски есть и тут</h3>
+      <ul class="tight"><li>Нужно время подготовить карточки</li><li>Без опоры слабые уходят в русский</li><li>Без сюжета и ставки — скучный обмен фразами</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 ROLE CARDS -->
+<section class="slide" data-notes="Покажите сами карточки. Прочитайте пример диалога вслух — как это звучит в паре.">
+ <div class="in">
+  <div class="kicker">Как выглядит разрыв информации</div>
+  <h2>Карточки A и B</h2>
+  <div class="grid2">
+    <div class="role pop"><div class="stamp">A</div><h3>Survivor A</h3>
+      <p><b>You have:</b> 3 bottles of water, matches, a map</p>
+      <p><b>You need:</b> a rope, a knife</p>
+      <p><b>You know:</b> there is fresh water in the north</p></div>
+    <div class="role b pop"><div class="stamp">B</div><h3>Survivor B</h3>
+      <p><b>You have:</b> a rope, a knife, a torch</p>
+      <p><b>You need:</b> water, matches</p>
+      <p><b>You know:</b> the tide comes to the beach at night</p></div>
+  </div>
+  <div class="card pop" style="margin-top:22px"><p style="font-size:24px;color:#fff"><b class="g">A:</b> If you give me the rope, I’ll give you a bottle of water. &nbsp; <b class="g">B:</b> OK. But if we sleep on the beach, the tide will get us!</p></div>
+ </div>
+</section>
+
+<!-- 12 SCOREBOARD -->
+<section class="slide" data-notes="Открывайте клетки по одной, спрашивая чат: «Да, нет или частично?» Затем сравните суммы. ✅ = 2, ⚠️ = 1, ❌ = 0.">
+ <div class="in">
+  <div class="kicker">Судейский протокол · кликайте по клеткам</div>
+  <h2 style="margin-bottom:8px">Табло критериев</h2>
+  <table class="crit" id="crit">
+    <tr><th></th><th>🧠 Думает?</th><th>🗣️ Язык?</th><th>👥 Все?</th><th>💬 Причина говорить?</th><th>Итог</th></tr>
+    <tr><td class="m fq">🗝️ Квест</td><td class="cell mid" data-v="1"><span>⚠️ над шифром</span></td><td class="cell no" data-v="0"><span>❌ выбор формы</span></td><td class="cell mid" data-v="1"><span>⚠️ ведёт лидер</span></td><td class="cell mid" data-v="1"><span>⚠️ по-русски</span></td><td class="sum">–</td></tr>
+    <tr><td class="m fc">🏁 Соревнование</td><td class="cell mid" data-v="1"><span>⚠️ угадывает</span></td><td class="cell mid" data-v="1"><span>⚠️ узнаёт</span></td><td class="cell no" data-v="0"><span>❌ быстрые</span></td><td class="cell no" data-v="0"><span>❌ только скорость</span></td><td class="sum">–</td></tr>
+    <tr><td class="m fg">🧩 Инфо&shy;разрыв</td><td class="cell ok" data-v="2"><span>✅ решает</span></td><td class="cell ok" data-v="2"><span>✅ строит фразы</span></td><td class="cell ok" data-v="2"><span>✅ каждый в паре</span></td><td class="cell ok" data-v="2"><span>✅ без обмена не выжить</span></td><td class="sum">–</td></tr>
+  </table>
+  <div class="pctl" style="margin-top:10px"><button class="btn" id="critAll">Открыть всё</button><button class="btn ghost" id="critReset">↺ Закрыть</button><span class="hint">✅ = 2 · ⚠️ = 1 · ❌ = 0</span></div>
+ </div>
+</section>
+
+<!-- 13 VOTE -->
+<section class="slide" data-notes="Главное голосование: «Какая механика лучше запускает нужное учебное действие? Пишите 1, 2 или 3». Считайте кнопками, затем «Объявить победителя» и сравните с прогнозом из разминки.">
+ <div class="in">
+  <div class="kicker">Раунд 3 · Голосуем · пишите в чат 1, 2 или 3</div>
+  <h2>Кто лучше запускает учебное действие?</h2>
+  <div class="poll" data-poll="final">
+    <div class="prow fq" data-k="q"><div class="pname">1 · 🗝️ Квест</div><div class="ptrack"><div class="pfill"></div></div><div class="pnum">0</div><button class="pm" aria-label="минус">−</button><button class="pp" aria-label="плюс">+</button></div>
+    <div class="prow fc" data-k="c"><div class="pname">2 · 🏁 Соревнование</div><div class="ptrack"><div class="pfill"></div></div><div class="pnum">0</div><button class="pm" aria-label="минус">−</button><button class="pp" aria-label="плюс">+</button></div>
+    <div class="prow fg" data-k="g"><div class="pname">3 · 🧩 Инфо&shy;разрыв</div><div class="ptrack"><div class="pfill"></div></div><div class="pnum">0</div><button class="pm" aria-label="минус">−</button><button class="pp" aria-label="плюс">+</button></div>
+    <div class="pctl"><button class="btn reveal">🏆 Объявить победителя</button><button class="btn ghost reset">↺ Сброс</button><span class="ptotal">Голосов: 0</span><span class="hint hide-p">клавиши <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> · Shift — минус</span></div>
+    <div class="verdict"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 WHY QUEST FAILED -->
+<section class="slide" data-notes="Разбор проигравших. Открывайте карточки по одной, сначала спросив чат: «Как думаете, что пошло не так?»">
+ <div class="in">
+  <div class="kicker">Раунд 4 · Разбираем проигравших</div>
+  <h2>Почему квест не дотянул?</h2>
+  <div class="grid3">
+    <div class="card why pop"><div class="face front"><div class="ico">🔐</div><h3>Замок открылся…</h3><p class="tapme">нажмите, чтобы узнать</p></div><div class="face back"><h3>…а язык не нужен</h3><p>Код подбирается логикой или перебором. Английский — декорация к загадке.</p></div></div>
+    <div class="card why pop"><div class="face front"><div class="ico">✔️</div><h3>Все ответили верно…</h3><p class="tapme">нажмите, чтобы узнать</p></div><div class="face back"><h3>…выбором из двух</h3><p>Выбрать «will stay» ≠ сказать фразу самому. Узнавание вместо производства.</p></div></div>
+    <div class="card why pop"><div class="face front"><div class="ico">🧭</div><h3>Команда дружно шла…</h3><p class="tapme">нажмите, чтобы узнать</p></div><div class="face back"><h3>…за одним лидером</h3><p>Самый сильный решает, остальные — пассажиры. И обсуждают всё по-русски.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 WHY COMPETITION FAILED -->
+<section class="slide" data-notes="То же для соревнования. Главная мысль: скорость — не учебная цель. Мы тренируем азарт, а не First Conditional.">
+ <div class="in">
+  <div class="kicker">Раунд 4 · Разбираем проигравших</div>
+  <h2>Почему соревнование сдулось?</h2>
+  <div class="grid3">
+    <div class="card why pop"><div class="face front"><div class="ico">⚡</div><h3>Было громко и весело…</h3><p class="tapme">нажмите, чтобы узнать</p></div><div class="face back"><h3>…говорили двое</h3><p>Быстрые отвечают, остальные смотрят. Активность класса ≠ активность каждого.</p></div></div>
+    <div class="card why pop"><div class="face front"><div class="ico">🎲</div><h3>Пары собрали быстро…</h3><p class="tapme">нажмите, чтобы узнать</p></div><div class="face back"><h3>…по шаблону</h3><p>Совпали запятая и «will» — значит пара. Угадывание без понимания смысла.</p></div></div>
+    <div class="card why pop"><div class="face front"><div class="ico">🏆</div><h3>Победитель счастлив…</h3><p class="tapme">нажмите, чтобы узнать</p></div><div class="face back"><h3>…а цель другая</h3><p>Награждали скорость. Договариваться и предсказывать никто не учился.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 FIX -->
+<section class="slide" data-notes="Важно: проигравшие не плохие. Их можно починить, если привязать игровое действие к языковому. Спросите чат, какой ремонт они бы добавили.">
+ <div class="in fix">
+  <div class="kicker">Проигравших можно починить</div>
+  <h2>Ремонт механик</h2>
+  <div class="grid2">
+    <div class="card pop" style="border-color:var(--q)"><h3 style="color:var(--q)">🗝️ Квест 2.0</h3>
+      <ul class="tight"><li>Замок открывает <b>сказанная фраза</b>: <span class="en">If we open the red door, …</span></li><li>Станции — это решения с последствиями: команда предсказывает и спорит</li><li>У каждого своя станция и свой голос</li></ul></div>
+    <div class="card pop" style="border-color:var(--c)"><h3 style="color:var(--c)">🏁 Соревнование 2.0</h3>
+      <ul class="tight"><li>Очки — только за <b>своё</b> предложение-последствие</li><li>Отвечает случайный игрок (кубик), у всех 30 секунд подумать</li><li>Цепочка: <span class="en">If I miss the bus, I’ll be late. If I’m late…</span></li></ul></div>
+  </div>
+  <p class="lead pop" style="margin-top:20px;text-align:center">Формула ремонта: <span class="g">игровой ход = языковое действие</span></p>
+ </div>
+</section>
+
+<!-- 17 AIRA -->
+<section class="slide" data-notes="Ключевая мысль эфира от Айры. Сделайте паузу и попросите чат написать, какую механику из своих уроков они бы проверили этим правилом.">
+ <div class="in aira">
+  <img class="pop" src="img/aira-face.jpg" alt="Айра">
+  <div class="bubble pop"><span class="script">Правило Айры</span>Механика должна <u>заставлять</u> делать учебное действие, а не украшать его. Если задание можно выполнить без английского — это фантик.</div>
+ </div>
+</section>
+
+<!-- 18 BUILDER -->
+<section class="slide" data-notes="Собираем рабочий вариант вместе. Перед каждым шагом спросите чат (например, «Какую роль дадим ученикам?»), потом кликните шаг — он появится в карточке.">
+ <div class="in">
+  <div class="kicker">Раунд 5 · Собираем рабочий вариант</div>
+  <div class="builder" id="builder">
+    <div>
+      <h2 style="font-size:64px;margin-bottom:14px">Конструктор</h2>
+      <div class="steps">
+        <button class="step" data-s="1"><span class="n">1</span>Цель</button>
+        <button class="step" data-s="2"><span class="n">2</span>Роль и ситуация</button>
+        <button class="step" data-s="3"><span class="n">3</span>Разрыв информации</button>
+        <button class="step" data-s="4"><span class="n">4</span>Языковая опора</button>
+        <button class="step" data-s="5"><span class="n">5</span>Результат</button>
+      </div>
+      <div class="pctl" style="margin-top:14px"><button class="btn" id="buildAll" style="font-size:19px;padding:10px 16px">Собрать всё</button><button class="btn ghost" id="buildReset" style="font-size:19px;padding:10px 16px">↺</button></div>
+    </div>
+    <div class="tcard" id="tcard">
+      <div class="stampok">готово!</div>
+      <div class="ttl">Остров выживших</div>
+      <div class="slot" data-s="1"><div class="lab">Цель</div><div class="ph">? — кликните шаг 1</div><div class="val">Ученик использует First Conditional, чтобы договориться об обмене и предсказать последствия решений.</div></div>
+      <div class="slot" data-s="2"><div class="lab">Роль и ситуация</div><div class="ph">? — кликните шаг 2</div><div class="val">Вы — двое выживших после кораблекрушения. До заката нужно поделить ресурсы и выбрать, где ночевать.</div></div>
+      <div class="slot" data-s="3"><div class="lab">Разрыв</div><div class="ph">? — кликните шаг 3</div><div class="val">У A — вода, спички, карта; знает про ручей на севере. У B — верёвка, нож, фонарик; знает про ночной прилив. Без обмена план не сложить.</div></div>
+      <div class="slot" data-s="4"><div class="lab">Опора</div><div class="ph">? — кликните шаг 4</div><div class="val"><span class="en">If you give me…, I will…</span> · <span class="en">If we go to…, we will…</span> · <span class="en">What will happen if…?</span> + слова: rope, matches, tide, shelter, stream</div></div>
+      <div class="slot" data-s="5"><div class="lab">Результат</div><div class="ph">? — кликните шаг 5</div><div class="val">План выживания: 3 договорённости «If…, will…» + 1 прогноз. Пара защищает план за 30 секунд, другая пара ищет в нём «дыру».</div></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 19 FINAL CARD -->
+<section class="slide" data-notes="Итоговая карточка — её можно распечатать или скопировать. Скажите, что это готовое задание на 12–15 минут, которое можно взять в класс завтра.">
+ <div class="in">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:12px">
+    <div><div class="kicker" style="margin:0">Забирайте в урок</div><h2 style="margin:0;font-size:64px">Итоговая карточка</h2></div>
+    <div class="pctl"><button class="btn" id="printBtn">🖨 Распечатать</button><button class="btn" id="copyBtn">📋 Скопировать</button></div>
+  </div>
+  <div id="finalCard">
+    <div class="ttl">Остров выживших · First Conditional</div>
+    <div class="meta">Механика: информационный разрыв · пары · A2–B1 · 12–15 минут</div>
+    <div class="cols">
+      <div><h4>Цель</h4><p>Ученик использует First Conditional, чтобы договориться об обмене и предсказать последствия решений.</p>
+        <h4>Ситуация</h4><p>Двое выживших после кораблекрушения. До заката — поделить ресурсы и выбрать место для ночлега.</p>
+        <h4>Разрыв информации</h4><ul><li><b>A:</b> вода ×3, спички, карта; нужны верёвка и нож; знает: на севере ручей.</li><li><b>B:</b> верёвка, нож, фонарик; нужны вода и спички; знает: ночью прилив на пляже.</li></ul></div>
+      <div><h4>Языковая опора</h4><ul><li><span class="en">If you give me…, I will…</span></li><li><span class="en">If we go to…, we will…</span></li><li><span class="en">What will happen if…?</span></li><li>rope · matches · tide · shelter · stream</li></ul>
+        <h4>Результат</h4><p>План выживания: 3 договорённости «If…, will…» + 1 прогноз. Пара защищает план за 30 секунд; другая пара ищет «дыру»: <span class="en">If the tide comes, what will you do?</span></p>
+        <h4>Проверка цели</h4><p>Каждый ученик сам произнёс минимум 2 фразы с if… will…</p></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- 20 CHECKLIST -->
+<section class="slide" data-notes="Переносим на любые темы: четыре вопроса-фильтра. Предложите проверить свою любимую игру прямо сейчас и написать результат в чат.">
+ <div class="in split">
+  <div>
+   <div class="kicker">Фильтр «без фантика» · для любой темы</div>
+   <h2>Проверьте свою механику</h2>
+   <div class="check">
+     <div class="card pop"><div class="ico">🎯</div><div><h3>Действие</h3><p>Какое учебное действие делает ученик?</p></div></div>
+     <div class="card pop"><div class="ico">🚫</div><div><h3>Без языка?</h3><p>Можно ли выиграть без него? Если да — чините</p></div></div>
+     <div class="card pop"><div class="ico">👥</div><div><h3>Каждый</h3><p>Где в игре ход каждого ученика?</p></div></div>
+     <div class="card pop"><div class="ico">💬</div><div><h3>Причина</h3><p>Зачем говорить? Чего не хватает без партнёра?</p></div></div>
+   </div>
+  </div>
+  <div class="art pop hide-p"><img src="img/aira-check.jpg" alt="Айра с чек-листом"></div>
+ </div>
+</section>
+
+<!-- 21 RESULTS -->
+<section class="slide" data-notes="Подведите итог эксперимента: сравните прогноз чата с итоговым голосованием (цифры подставляются сами). Спросите: что вас удивило?">
+ <div class="in">
+  <div class="kicker">Итоги эксперимента</div>
+  <h2>Кто остался в игре?</h2>
+  <div class="grid3" id="summary">
+    <div class="card pop"><h3>🔮 Прогноз чата</h3><p id="sumWarm" style="font-size:26px;color:#fff">—</p></div>
+    <div class="card pop"><h3>🏆 Итог голосования</h3><p id="sumFinal" style="font-size:26px;color:#fff">—</p></div>
+    <div class="card pop"><h3>🛠️ Главный вывод</h3><p style="font-size:24px;color:#fff">Побеждает механика, где игровой ход и есть языковое действие</p></div>
+  </div>
+  <p class="lead pop" style="margin-top:24px;text-align:center">Вопрос в чат: <span class="g">какую тему вы проверите этим фильтром первой?</span></p>
+ </div>
+</section>
+
+<!-- 22 NEXT STEP -->
+<section class="slide" data-notes="Мягкий мостик: кому интересно собирать такие уроки самим — канал и конструктор игровых уроков. Без давления, поблагодарите за участие.">
+ <div class="in split" style="grid-template-columns:1fr 260px">
+  <div>
+   <div class="kicker">Спасибо, что были жюри!</div>
+   <h2>Хотите собирать такие уроки сами?</h2>
+   <p class="lead">В канале «Геймификация без фантика» — разборы механик и <span class="g">конструктор игровых уроков</span>: цель → роль → разрыв → опора → результат.</p>
+   <p class="small">А если захочется собрать свою игру с нуля — загляните в марафон <a class="link" href="https://019ec25d-eb02-7c02-90a9-da222cb073f6.arena.site/" target="_blank" rel="noopener">«5 конвертов дня. Вайбкодинг с Айрой»</a>.</p>
+   <p class="lead" style="margin-top:18px"><a class="link" href="https://t.me/game_kwest" target="_blank" rel="noopener">t.me/game_kwest</a></p>
+  </div>
+  <div class="pop" style="text-align:center"><div class="qr"><img src="img/qr_tg.png" alt="QR-код канала t.me/game_kwest"></div><p class="small" style="margin-top:12px">Канал в Telegram</p></div>
+ </div>
+</section>
+
+<div id="brand">«Геймификация без фантика» · t.me/game_kwest</div>
+<div id="hud"><button id="prevBtn" aria-label="Назад">‹</button><span id="count">1 / 22</span><button id="nextBtn" aria-label="Вперёд">›</button></div>
+</div>
+<div id="notes"></div>
+<div id="help">← → / пробел / клик — листать · F — полный экран · S — заметки · 1 2 3 — голоса</div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')), N=slides.length, cur=0;
+  var stage=document.getElementById('stage'), bar=document.getElementById('bar'), count=document.getElementById('count'), notes=document.getElementById('notes');
+  function fitSlide(s){
+    var inn=s.querySelector('.in'); if(!inn||s.id==='s-title') return;
+    inn.style.transform='';
+    var cs=getComputedStyle(s), ah=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom), aw=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var k=Math.min(1, ah/inn.scrollHeight, aw/inn.scrollWidth);
+    if(k<1) inn.style.transform='scale('+(k*0.99).toFixed(3)+')';
+  }
+  function fitAll(){slides.forEach(fitSlide)}
+  function fit(){
+    var w=window.innerWidth,hh=window.innerHeight, portrait=hh>w*1.1;
+    document.body.classList.toggle('portrait',portrait);
+    var W=portrait?720:1280,H=portrait?1280:720;
+    stage.style.setProperty('--s',Math.min(w/W,hh/H)); fitAll();
+  }
+  function go(n,fromHash){
+    n=Math.max(0,Math.min(N-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n);});
+    document.body.classList.toggle('first',n===0); cur=n; bar.style.width=((n+1)/N*100)+'%'; count.textContent=(n+1)+' / '+N;
+    notes.innerHTML='<b>'+(n+1)+'.</b> '+(slides[n].getAttribute('data-notes')||'');
+    if(!fromHash && location.hash!=='#'+(n+1)) history.replaceState(null,'','#'+(n+1));
+    updSummary(); fitSlide(slides[n]);
+  }
+  function fromHash(){var m=parseInt((location.hash||'').replace(/\D/g,''),10);go(isNaN(m)?0:m-1,true);}
+  function next(){go(cur+1)} function prev(){go(cur-1)}
+  function fs(){ if(!document.fullscreenElement){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement)} else document.exitFullscreen(); }
+
+  /* ---------- polls ---------- */
+  var NAMES={q:'🗝️ Квест',c:'🏁 Соревнование',g:'🧩 Инфоразрыв'};
+  var store={}; try{store=JSON.parse(localStorage.getItem('battle-polls')||'{}')}catch(e){}
+  function save(){try{localStorage.setItem('battle-polls',JSON.stringify(store))}catch(e){}}
+  var polls={};
+  [].forEach.call(document.querySelectorAll('.poll'),function(p){
+    var id=p.getAttribute('data-poll'); store[id]=store[id]||{q:0,c:0,g:0}; polls[id]=p;
+    [].forEach.call(p.querySelectorAll('.prow'),function(r){
+      var k=r.getAttribute('data-k');
+      r.querySelector('.pp').onclick=function(e){bump(id,k,1);this.blur()};
+      r.querySelector('.pm').onclick=function(e){bump(id,k,-1);this.blur()};
+    });
+    p.querySelector('.reveal').onclick=function(){reveal(id);this.blur()};
+    p.querySelector('.reset').onclick=function(){store[id]={q:0,c:0,g:0};save();render(id);this.blur()};
+    render(id);
+  });
+  function bump(id,k,d){store[id][k]=Math.max(0,store[id][k]+d);save();render(id);}
+  function render(id){
+    var p=polls[id],v=store[id],tot=v.q+v.c+v.g,mx=Math.max(v.q,v.c,v.g,1);
+    [].forEach.call(p.querySelectorAll('.prow'),function(r){
+      var k=r.getAttribute('data-k'); r.classList.remove('win','lose');
+      r.querySelector('.pfill').style.width=(v[k]/mx*100)+'%';
+      r.querySelector('.pnum').innerHTML=v[k]+'<small>'+(tot?Math.round(v[k]/tot*100):0)+'%</small>';
+    });
+    p.querySelector('.ptotal').textContent='Голосов: '+tot; p.querySelector('.verdict').textContent='';
+    updSummary();
+  }
+  function leaders(v){var mx=Math.max(v.q,v.c,v.g); if(!mx) return []; return ['q','c','g'].filter(function(k){return v[k]===mx});}
+  function reveal(id){
+    var p=polls[id],v=store[id],L=leaders(v),vd=p.querySelector('.verdict');
+    if(!L.length){vd.textContent='Пока нет голосов — ждём чат!';return;}
+    [].forEach.call(p.querySelectorAll('.prow'),function(r){var k=r.getAttribute('data-k');r.classList.toggle('win',L.indexOf(k)>=0);r.classList.toggle('lose',L.indexOf(k)<0);});
+    var names=L.map(function(k){return NAMES[k]}).join(' и ');
+    vd.textContent = id==='warm' ? (L.length>1?'Чат разделился: '+names:'Чат ставит на: '+names+'. Проверим!')
+                                 : (L.length>1?'Ничья: '+names+'! Решающий голос — за ведущей':'Побеждает '+names+'!');
+  }
+  function fmt(id){var v=store[id];if(!v)return '—';var L=leaders(v);if(!L.length)return 'голосов пока нет';return L.map(function(k){return NAMES[k]}).join(' / ')+' · '+(v.q+v.c+v.g)+' голосов';}
+  function updSummary(){var a=document.getElementById('sumWarm'),b=document.getElementById('sumFinal');if(a){a.textContent=fmt('warm');b.textContent=fmt('final');}}
+
+  /* ---------- reveal cards ---------- */
+  [].forEach.call(document.querySelectorAll('.why'),function(c){c.addEventListener('click',function(){c.classList.toggle('open')})});
+  /* ---------- criteria ---------- */
+  var crit=document.getElementById('crit');
+  function sums(){[].forEach.call(crit.querySelectorAll('tr'),function(tr,i){if(!i)return;var cells=tr.querySelectorAll('.cell'),on=tr.querySelectorAll('.cell.on'),s=0;[].forEach.call(on,function(c){s+=+c.getAttribute('data-v')});tr.querySelector('.sum').textContent=on.length===cells.length?s+' / 8':'–';});}
+  [].forEach.call(crit.querySelectorAll('.cell'),function(c){c.addEventListener('click',function(){c.classList.toggle('on');sums()})});
+  document.getElementById('critAll').onclick=function(){[].forEach.call(crit.querySelectorAll('.cell'),function(c,i){setTimeout(function(){c.classList.add('on');sums()},i*120)});this.blur()};
+  document.getElementById('critReset').onclick=function(){[].forEach.call(crit.querySelectorAll('.cell'),function(c){c.classList.remove('on')});sums();this.blur()};
+  /* ---------- builder ---------- */
+  var steps=[].slice.call(document.querySelectorAll('.step')), tcard=document.getElementById('tcard');
+  function bstate(){
+    var done=0; steps.forEach(function(b){var s=b.getAttribute('data-s'),on=tcard.querySelector('.slot[data-s="'+s+'"]').classList.contains('on');b.classList.toggle('done',on);if(on)done++;});
+    var nx=steps.filter(function(b){return !b.classList.contains('done')})[0]; steps.forEach(function(b){b.classList.toggle('next',b===nx)});
+    tcard.classList.toggle('complete',done===steps.length); fitSlide(slides[cur]);
+  }
+  steps.forEach(function(b){b.onclick=function(){tcard.querySelector('.slot[data-s="'+b.getAttribute('data-s')+'"]').classList.toggle('on');bstate();b.blur()}});
+  document.getElementById('buildAll').onclick=function(){[].forEach.call(tcard.querySelectorAll('.slot'),function(s,i){setTimeout(function(){s.classList.add('on');bstate()},i*250)});this.blur()};
+  document.getElementById('buildReset').onclick=function(){[].forEach.call(tcard.querySelectorAll('.slot'),function(s){s.classList.remove('on')});bstate();this.blur()};
+  bstate();
+  /* ---------- final card ---------- */
+  document.getElementById('printBtn').onclick=function(){this.blur();window.print()};
+  document.getElementById('copyBtn').onclick=function(){
+    var b=this, t=document.getElementById('finalCard').innerText.replace(/\n{3,}/g,'\n\n');
+    function ok(){b.textContent='✅ Скопировано';b.classList.add('copied');setTimeout(function(){b.textContent='📋 Скопировать';b.classList.remove('copied')},2000)}
+    function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok()}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+    b.blur();
+  };
+
+  /* ---------- input ---------- */
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var k=e.key, code=e.code||'';
+    var pe=slides[cur].querySelector('.poll');
+    if(pe && /^Digit[123]$|^Numpad[123]$/.test(code)){e.preventDefault();bump(pe.getAttribute('data-poll'),['q','c','g'][+code.slice(-1)-1],e.shiftKey?-1:1);return;}
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Spacebar'||k==='ArrowDown'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){go(0)} else if(k==='End'){go(N-1)}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){fs()}
+    else if(k==='s'||k==='S'||k==='ы'||k==='Ы'){notes.classList.toggle('on')}
+  });
+  window.addEventListener('hashchange',fromHash);
+  window.addEventListener('resize',fit);
+  var touchX=null,touchY=null,swiped=false;
+  document.addEventListener('click',function(e){
+    if(swiped){swiped=false;return;}
+    if(e.target.closest('button,a,input,textarea,.why,.cell,.prow,.tcard,#finalCard,#notes,.role')) return;
+    if(window.getSelection && String(window.getSelection()).length) return;
+    (e.clientX<window.innerWidth*0.25)?prev():next();
+  });
+  document.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(touchX===null)return; var dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;setTimeout(function(){swiped=false},400);dx<0?next():prev();}
+    touchX=null;
+  },{passive:true});
+  document.getElementById('prevBtn').onclick=function(){prev();this.blur()};
+  document.getElementById('nextBtn').onclick=function(){next();this.blur()};
+  window.deck={go:go,get cur(){return cur},N:N,fitAll:fitAll};
+  fit(); fromHash();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitAll);
+  window.addEventListener('load',fitAll);
+  if(/[?&]notes/.test(location.search)) notes.classList.add('on');
+  var hp=document.getElementById('help'); hp.classList.add('on'); setTimeout(function(){hp.classList.remove('on')},3500);
+})();
+</script>
+</body>
+</html>
