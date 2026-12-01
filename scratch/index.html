@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сейф геймификатора — скретч-квест для учителей с Айрой</title>
-<meta name="description" content="Сотрите золотой слой на восьми карточках, соберите код и откройте сейф. Внутри — шпаргалка геймификатора: 10 механик, промпты для ИИ и чек-лист «игра или фантик».">
+<meta name="description" content="Каждый будний день — новая скретч-карточка. За 8 дней соберите слово и к 10 декабря откройте сейф. Внутри — Реаниматор урока.">
 <meta name="theme-color" content="#140b30">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamify-guru.github.io/haunted-school/scratch/">
@@ -12,13 +12,13 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://gamify-guru.github.io/haunted-school/scratch/">
 <meta property="og:title" content="Сейф геймификатора — скретч-квест с Айрой">
-<meta property="og:description" content="Сотрите золотой слой, соберите код и откройте шпаргалку геймификатора. Для учителей любых предметов.">
+<meta property="og:description" content="Каждый будний день — новая карточка. Соберите слово к 10 декабря и откройте Реаниматор урока.">
 <meta property="og:image" content="https://gamify-guru.github.io/haunted-school/scratch/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Сейф геймификатора — скретч-квест с Айрой">
-<meta name="twitter:description" content="Сотрите золотой слой, соберите код и откройте шпаргалку геймификатора.">
+<meta name="twitter:description" content="Каждый будний день — новая карточка. Соберите слово к 10 декабря и откройте Реаниматор урока.">
 <meta name="twitter:image" content="https://gamify-guru.github.io/haunted-school/scratch/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🔐%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,6 +178,16 @@ h1 span{color:var(--gold)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 .rune.pop{animation:pop .45s}
 
+
+.slot.wait{opacity:.75;font-size:14px}
+.daylock{background:linear-gradient(170deg,var(--card),var(--bg2));border-radius:18px;padding:28px 18px 24px;text-align:center;box-shadow:0 0 0 2px rgba(255,209,102,.3),0 10px 28px rgba(0,0,0,.3);margin:8px 0 14px}
+.daylock .ic{font-size:48px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(255,209,102,.35))}
+.daylock .when{font-size:20px;font-weight:800;color:var(--gold);margin:0 0 8px;line-height:1.3}
+.daylock .count{font-size:16px;color:var(--lilac);font-weight:700;margin:0 0 14px}
+.daylock .hint{font-size:14px;color:var(--muted);margin:0}
+.quote{margin:4px 0 18px;padding:14px 16px;background:rgba(255,209,102,.1);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;color:var(--gold);font-style:italic;font-size:16.5px;line-height:1.45}
+.btn.disabled,.btn[aria-disabled="true"]{opacity:.5;filter:grayscale(.25);pointer-events:none;box-shadow:0 4px 0 #6a3d10;cursor:default}
+.gift-lead{color:var(--muted);margin:0 0 14px;font-size:16.5px}
 @media (prefers-reduced-motion:reduce){
   .shake,.rune.pop,#toast{animation:none;transition:none}
   .btn:active{transform:none}
@@ -209,20 +219,20 @@ h1 span{color:var(--gold)}
 <main class="wrap">
   <section id="view-start">
     <div class="hero"><img src="img/hero.jpg" width="1200" height="675" alt="Айра показывает фиолетовый сейф и золотые скретч-карточки"></div>
-    <span class="kicker">скретч-квест · 8–12 минут</span>
+    <span class="kicker">скретч-квест · 8 будних дней</span>
     <h1>Сейф <span>геймификатора</span></h1>
-    <p class="lead">Сотрите золотой слой на восьми карточках, соберите код и откройте сейф. Внутри — шпаргалка для урока на любом предмете.</p>
+    <p class="lead">Каждый будний день — новая карточка. Восемь дней, соберите слово и откройте сейф к 10 декабря. Внутри — Реаниматор урока.</p>
     <div class="facts">
-      <div class="fact"><b>8</b>карточек</div>
-      <div class="fact"><b>1</b>код от сейфа</div>
-      <div class="fact"><b>🎁</b>подарок внутри</div>
+      <div class="fact"><b>8</b>будних дней</div>
+      <div class="fact"><b>1</b>код к 10 декабря</div>
+      <div class="fact"><b>🧪</b>Реаниматор урока</div>
     </div>
     <div class="aira">
       <div class="ava" role="img" aria-label="Айра"></div>
-      <div class="bubble"><span class="name">Айра</span>Я спрятала в сейфе шпаргалку геймификатора: 10 механик, промпты для ИИ и чек-лист «игра или фантик». Код — под золотым слоем. На некоторых карточках сначала будет короткий вопрос, и только потом слой можно стереть. Проведите пальцем по золоту — и буква станет вашей.</div>
+      <div class="bubble"><span class="name">Айра</span>Каждый будний день я открываю одну карточку — с 1 по 4 и с 7 по 10 декабря, без субботы и воскресенья. Под золотым слоем — мысль про геймификацию и одна буква кода. Некоторые карточки сначала зададут короткий вопрос. Пропущенный день можно открыть позже. К 10 декабря соберите слово — и откроется сейф с Реаниматором урока.</div>
     </div>
     <button type="button" class="btn wide" id="startBtn">🔑 Начать квест</button>
-    <p class="fine">Прогресс сохранится на этом устройстве. Можно остановиться и вернуться позже.</p>
+    <p class="fine">Пропущенные карточки никуда не денутся. Прогресс сохранится на этом устройстве.</p>
   </section>
 
   <section id="view-card" hidden>
@@ -230,6 +240,12 @@ h1 span{color:var(--gold)}
     <div class="cardhead">
       <div class="cardicon" id="cardIcon"></div>
       <div><small id="cardNum"></small><h2 id="cardTitle"></h2></div>
+    </div>
+    <div id="dayLock" class="daylock" hidden>
+      <div class="ic">🔒</div>
+      <p class="when" id="dayWhen">Откроется позже</p>
+      <p class="count" id="dayCount"></p>
+      <p class="hint">Пропущенные дни никуда не денутся — к ним можно вернуться в любой момент.</p>
     </div>
     <div id="quizBox" class="quiz" hidden></div>
     <div id="okMsg" class="okmsg">Верно! Теперь сотрите золотой слой — под ним буква кода.</div>
@@ -265,19 +281,16 @@ h1 span{color:var(--gold)}
 
   <section id="view-gift" hidden>
     <div class="hero"><img src="img/gift.jpg" width="1200" height="675" alt="Айра протягивает светящийся конверт с свитком"></div>
-    <span class="kicker">подарок открыт</span>
-    <h1>Шпаргалка <span>геймификатора</span></h1>
+    <span class="kicker">Методкабинет №13 · Архив инструментов</span>
+    <h1>Реаниматор <span>урока</span></h1>
     <div class="aira">
       <div class="ava" role="img" aria-label="Айра"></div>
-      <div class="bubble"><span class="name">Айра</span>Ура, сейф открыт! Забирайте шпаргалку: её можно скачать файлом или скопировать целиком — на случай, если в Telegram скачивание не сработает.</div>
+      <div class="bubble"><span class="name">Айра</span>Ура, сейф открыт! Ваш подарок — Реаниматор урока. Он находит, где урок потерял вовлечение, ставит диагноз и предлагает точку оживления.</div>
     </div>
-    <div class="row noprint">
-      <button type="button" class="btn small" id="downloadBtn">⬇️ Скачать .txt</button>
-      <button type="button" class="btn ghost small" id="copyBtn">📋 Скопировать всё</button>
-    </div>
-    <button type="button" class="btn ghost wide small noprint" id="printBtn" style="margin-top:8px">🖨️ Печать</button>
-    <p class="fine noprint" id="paperHint" style="margin:0 0 6px">Полный текст — в файле или по кнопке «Скопировать». Превью ниже можно пролистать ↓</p>
-    <div class="paper-wrap"><div class="paper" id="giftPaper"></div></div>
+    <p class="gift-lead">Находит, где урок потерял вовлечение, ставит диагноз и предлагает точку оживления: крючок, выбор, действие, мини-миссию, быструю победу и рефлексию.</p>
+    <blockquote class="quote">«Иногда уроку не нужен большой квест. Иногда ему нужен один хороший импульс»</blockquote>
+    <a class="btn wide noprint" id="reanimatorBtn" href="#">🧪 Открыть Реаниматор урока</a>
+    <p class="fine noprint" id="reanimatorSoon">Ссылка скоро появится — я добавлю её сюда, как только кабинет будет готов.</p>
 
     <div class="cta">
       <p class="soft" style="margin:0">А если захочется придумать такую игру под свой урок — у меня для вас есть ещё один секретный конверт ✉️ Внутри одно задание: превратить скучную тему в сценарий эмоции и получить готовый запрос для ИИ. Бесплатно и без кода.</p>
@@ -291,11 +304,17 @@ h1 span{color:var(--gold)}
 <script>
 (function(){
 "use strict";
+/* Ссылка на «Реаниматор урока». Пока стоит «#», кнопка на экране подарка неактивна
+   и подписана «ссылка скоро появится». Когда будет адрес — вставьте его сюда:
+   var REANIMATOR_URL="https://..."; */
+var REANIMATOR_URL="#";
 var KEY="gf-scratch-v1";
 var WORD="МЕХАНИКА";
+var UNLOCK=["2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10"];
+var PREVIEW_ALL=/[?&]preview=all\b/.test(location.search);
 var STAT_NS="gamify-guru-scratch",STAT_API="https://abacus.jasoncameron.dev/hit/",STAT_MEM={};
 function stat(ev){try{
-  if(/[?&]nocount\b/.test(location.search)){try{localStorage.setItem("gf-scratch-nocount","1");}catch(e){}}
+  if(PREVIEW_ALL||/[?&]nocount\b/.test(location.search)){try{localStorage.setItem("gf-scratch-nocount","1");}catch(e){}}
   var off=false;try{off=localStorage.getItem("gf-scratch-nocount")==="1";}catch(e){}
   if(off)return;
   var f="gf-scratch-stat-"+ev;if(STAT_MEM[f])return;STAT_MEM[f]=1;
@@ -365,104 +384,6 @@ var CARDS=[
       ]}}
 ];
 
-var GIFT_TXT="ШПАРГАЛКА ГЕЙМИФИКАТОРА\nот Айры и канала «Геймификация без фантика»\nhttps://t.me/game_kwest\n\n"+
-"=== 10 МЕХАНИК С ПРИМЕРОМ ДЛЯ ЛЮБОГО ПРЕДМЕТА ===\n\n"+
-"1. Сюжетная завязка\n"+
-"Суть: роль + проблема + ограничение по времени.\n"+
-"Пример: «Вы — архивариусы. Из учебника исчезла важная глава. За 15 минут восстановите её по уцелевшим фрагментам.»\n"+
-"Работает на любом предмете: вместо «решите задания» появляется миссия.\n\n"+
-"2. Информационный разрыв\n"+
-"Суть: у разных учеников — разные куски данных. Чтобы решить задачу, нужно обмениваться информацией.\n"+
-"Пример: паре выдаёте карточку А и карточку Б. На А — условие, на Б — таблица, формула или список слов. Поодиночке задачу не решить.\n\n"+
-"3. Сбор кода / рун\n"+
-"Суть: каждое задание даёт букву, цифру или фрагмент карты. В конце складывается слово, пароль или вывод урока.\n"+
-"Пример: 6 заданий → слово «ПРИЧИНА», «ЭНЕРГИЯ» или «ДОКАЗАТЕЛЬСТВО».\n\n"+
-"4. Тайна, которая раскрывается в конце\n"+
-"Суть: ученики до конца не знают, зачем все детали. Финал собирает смысл.\n"+
-"Пример: каждая задача — «улика». В конце класс формулирует правило, вывод или мораль истории.\n\n"+
-"5. Выбор и развилка\n"+
-"Суть: ученик влияет на маршрут. Два способа решить одну учебную задачу.\n"+
-"Пример: «Пойдёте через лабораторию или через архив?» Оба пути ведут к одной цели, но с разными заданиями.\n\n"+
-"6. Соревнование с общей целью\n"+
-"Суть: не «кто кого победил», а «успеем ли мы вместе».\n"+
-"Пример: класс против таймера, «шторма» или «закрывающейся двери». Личный вклад виден, но побеждает команда.\n\n"+
-"7. Роль и ответственность\n"+
-"Суть: у ученика есть должность, от которой зависит общий результат.\n"+
-"Пример: капитан, шифровальщик, хранитель времени, докладчик. Роли можно менять от задания к заданию.\n\n"+
-"8. Награда, которая работает\n"+
-"Суть: награда = статус, выбор или доступ, а не ещё одна наклейка.\n"+
-"Пример: право выбрать следующее задание, стать хранителем тайны, задать вопрос «от лица эксперта», пропустить одно техническое действие.\n\n"+
-"9. Ограниченный ресурс\n"+
-"Суть: подсказки, попытки или «ключи» выдаются дозированно. Приходится решать, когда их тратить.\n"+
-"Пример: у команды 3 подсказки на весь урок. Использование подсказки — тоже учебное решение.\n\n"+
-"10. Прогрессия, которую видно\n"+
-"Суть: ученик видит, как продвигается к цели (шкала, карта, открывающиеся комнаты).\n"+
-"Пример: карта острова, на которой загораются точки; сейф, в который падают цифры кода.\n\n"+
-"=== 5 ПРОМПТОВ ДЛЯ ИИ ===\n\n"+
-"1. Сценарий эмоции\n"+
-"«Я учитель [предмет, класс]. Тема урока: [тема]. Учебная цель: [что ученик должен уметь к концу]. Придумай завязку игрового урока по формуле «роль + проблема + ограничение по времени». Предложи 3 варианта разной эмоциональной окраски: любопытство, азарт, «мы спасаем». Без баллов, бейджей и рейтингов. Пиши коротко, на русском.»\n\n"+
-"2. Информационный разрыв\n"+
-"«Сделай задание с информационным разрывом по теме [тема] для [класс]. Нужны карточки А и Б: на каждой — разная часть данных, поодиночке задачу не решить. Добавь инструкцию для учителя, как раздать и сколько минут дать на обмен.»\n\n"+
-"3. Квест из 5 комнат\n"+
-"«Придумай мини-квест из 5 комнат по теме [тема]. Учебная цель: [цель]. Каждая комната — одно короткое задание и одна буква итогового слова. Слово должно быть связано с темой. Для каждой комнаты напиши: название, задание, правильный ответ, букву. В конце — как обсудить смысл слова.»\n\n"+
-"4. Игра или фантик — проверка замысла\n"+
-"«Вот идея урока: [описание]. Разбери её как методист: это игра или фантик? Проверь три признака настоящей игры: 1) цель, которую хочется достичь; 2) выбор и действие ученика; 3) тайна или история. Если это фантик, предложи, как переделать идею, не меняя учебную цель.»\n\n"+
-"5. Награды и роли\n"+
-"«Для урока по теме [тема] предложи 6 ролей для учеников и 8 наград, которые дают статус, выбор или доступ (не наклейки и не дополнительные баллы). Укажи, как роль помогает достичь учебной цели.»\n\n"+
-"=== ЧЕК-ЛИСТ «ИГРА ИЛИ ФАНТИК?» ===\n\n"+
-"Перед уроком задайте себе 7 вопросов. Если «да» хотя бы на 5 — вы ближе к игре.\n\n"+
-"[ ] У ученика есть цель, которую хочется достичь, а не только «получить оценку»?\n"+
-"[ ] Эта цель связана с учебной (чтобы выиграть, нужно именно знать и уметь тему)?\n"+
-"[ ] У ученика есть выбор или действие, которое влияет на ход?\n"+
-"[ ] Есть история, тайна или роль — а не только баллы и бейджи?\n"+
-"[ ] Награда даёт статус, выбор или доступ, а не ещё одну наклейку?\n"+
-"[ ] Прогресс видно (карта, код, открытые комнаты)?\n"+
-"[ ] Можно пройти и получить удовольствие даже без соревнования «кто первый»?\n\n"+
-"Красные флажки фантика:\n"+
-"— баллы ни на что не влияют, кроме рейтинга;\n"+
-"— «игра» начинается после того, как вся теория уже сдана;\n"+
-"— один правильный путь, без выбора;\n"+
-"— награда не связана с тем, что ученик делал.\n\n"+
-"Канал «Геймификация без фантика»: https://t.me/game_kwest\n"+
-"Ещё одно задание — Конверт №0: https://gamify-guru.github.io/haunted-school/konvert0/\n";
-
-function giftHTML(){
-  return "<h3>10 механик с примером для любого предмета</h3>"+
-    "<ol>"+
-    "<li><b>Сюжетная завязка.</b> Роль + проблема + ограничение по времени. «Вы — архивариусы. Из учебника исчезла глава. За 15 минут восстановите её.»</li>"+
-    "<li><b>Информационный разрыв.</b> Паре выдаёте карточки А и Б с разными данными. Поодиночке задачу не решить.</li>"+
-    "<li><b>Сбор кода / рун.</b> Каждое задание даёт букву или фрагмент. В конце складывается слово или вывод урока.</li>"+
-    "<li><b>Тайна в финале.</b> Каждая задача — улика. В конце класс формулирует правило или смысл истории.</li>"+
-    "<li><b>Выбор и развилка.</b> «Лаборатория или архив?» Оба пути ведут к одной учебной цели, но с разными заданиями.</li>"+
-    "<li><b>Соревнование с общей целью.</b> Не «кто кого», а «успеем ли мы вместе» — класс против таймера или «шторма».</li>"+
-    "<li><b>Роль и ответственность.</b> Капитан, шифровальщик, хранитель времени, докладчик. Роль влияет на общий результат.</li>"+
-    "<li><b>Награда, которая работает.</b> Статус, выбор или доступ: стать хранителем тайны, выбрать следующее задание.</li>"+
-    "<li><b>Ограниченный ресурс.</b> Три подсказки на весь урок. Решать, когда их тратить, — тоже учебное действие.</li>"+
-    "<li><b>Прогрессия, которую видно.</b> Карта, шкала, комнаты, сейф с кодом — ученик видит, как идёт к цели.</li>"+
-    "</ol>"+
-    "<h3>5 промптов для ИИ</h3>"+
-    "<p>Полный текст каждого промпта — в скачанном или скопированном файле. Кратко:</p>"+
-    "<ol>"+
-    "<li>Сценарий эмоции: завязка по формуле «роль + проблема + время», три эмоциональных окраски, без баллов и бейджей.</li>"+
-    "<li>Информационный разрыв: карточки А и Б по вашей теме, инструкция, сколько минут дать на обмен.</li>"+
-    "<li>Квест из 5 комнат: задания, ответы и буквы итогового слова, плюс как обсудить смысл слова.</li>"+
-    "<li>Проверка замысла: «это игра или фантик?» по трём признакам и переделка, если это фантик.</li>"+
-    "<li>Роли и награды: 6 ролей и 8 наград со статусом, выбором или доступом, без наклеек.</li>"+
-    "</ol>"+
-    "<h3>Чек-лист «игра или фантик?»</h3>"+
-    "<p>Если «да» хотя бы на 5 вопросов из 7 — вы ближе к игре.</p>"+
-    "<ul>"+
-    "<li>У ученика есть цель, которую хочется достичь, а не только «получить оценку»?</li>"+
-    "<li>Эта цель связана с учебной (чтобы выиграть, нужно знать и уметь тему)?</li>"+
-    "<li>У ученика есть выбор или действие, которое влияет на ход?</li>"+
-    "<li>Есть история, тайна или роль — а не только баллы и бейджи?</li>"+
-    "<li>Награда даёт статус, выбор или доступ, а не ещё одну наклейку?</li>"+
-    "<li>Прогресс видно (карта, код, открытые комнаты)?</li>"+
-    "<li>Можно пройти и получить удовольствие даже без соревнования «кто первый»?</li>"+
-    "</ul>"+
-    "<p>Красные флажки фантика: баллы ни на что не влияют, кроме рейтинга; «игра» начинается, когда теория уже сдана; один путь без выбора; награда не связана с тем, что ученик делал.</p>";
-}
-
 function emptyState(){return {started:false,cur:0,unlocked:[0,0,0,0,0,0,0,0],revealed:[0,0,0,0,0,0,0,0],opened:false};}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.revealed&&s.revealed.length===8)return s;}catch(e){}return emptyState();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
@@ -473,7 +394,7 @@ function $all(s,r){return Array.prototype.slice.call((r||document).querySelector
 function show(id){
   ["view-start","view-card","view-lock","view-gift"].forEach(function(v){var el=$( "#"+v);if(el)el.hidden=(v!==id);});
   $("#topbar").style.display=(id==="view-start")?"none":"block";
-  if(id==="view-lock"||id==="view-gift"||id==="view-start")hideToast();
+  if(id==="view-lock"||id==="view-gift"||id==="view-start"){hideToast();stopCount();}
   if(id!=="view-start")renderLetters();
 }
 function hideToast(){var x=$("#toast");x.classList.remove("show");clearTimeout(x._t);}
@@ -484,25 +405,88 @@ function nRevealed(){return state.revealed.reduce(function(a,b){return a+b;},0);
 function allRevealed(){return nRevealed()===8;}
 function isUnlocked(i){var c=CARDS[i];return !c.quiz||!!state.unlocked[i];}
 
+var WD_IN=["воскресенье","понедельник","вторник","среду","четверг","пятницу","субботу"];
+var MONTHS=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function now(){return new Date();}
+function unlockDate(i){
+  var p=UNLOCK[i].split("-");
+  return new Date(+p[0],+p[1]-1,+p[2],0,0,0,0);
+}
+function isReleased(i){
+  if(PREVIEW_ALL)return true;
+  return now().getTime()>=unlockDate(i).getTime();
+}
+function weekdayIn(d){
+  var w=d.getDay();
+  return (w===2?"во ":"в ")+WD_IN[w];
+}
+function formatWhen(i){
+  var d=unlockDate(i);
+  return weekdayIn(d)+", "+d.getDate()+" "+MONTHS[d.getMonth()];
+}
+function plural(n,one,few,many){
+  var a=Math.abs(n)%100,b=a%10;
+  if(a>10&&a<20)return many;
+  if(b===1)return one;
+  if(b>=2&&b<=4)return few;
+  return many;
+}
+function fmtLeft(ms){
+  if(ms<=0)return "уже открывается…";
+  var s=Math.floor(ms/1000);
+  var d=Math.floor(s/86400);s%=86400;
+  var h=Math.floor(s/3600);s%=3600;
+  var m=Math.floor(s/60);s%=60;
+  var parts=[];
+  if(d)parts.push(d+" "+plural(d,"день","дня","дней"));
+  if(d||h)parts.push(h+" "+plural(h,"час","часа","часов"));
+  if(!d)parts.push(m+" "+plural(m,"минута","минуты","минут"));
+  if(!d&&!h)parts.push(s+" "+plural(s,"секунда","секунды","секунд"));
+  return "До открытия: "+parts.join(" ");
+}
+function firstPlayable(){
+  var i;
+  for(i=0;i<8;i++){if(isReleased(i)&&!state.revealed[i])return i;}
+  for(i=0;i<8;i++){if(!isReleased(i))return i;}
+  return 7;
+}
+function nextReleased(){
+  for(var i=0;i<8;i++){if(!isReleased(i))return i;}
+  return -1;
+}
+
+var countTimer=null;
+function stopCount(){if(countTimer){clearInterval(countTimer);countTimer=null;}}
+
 function renderLetters(){
   var box=$("#letters");box.innerHTML="";
   CARDS.forEach(function(c,i){
     var b=document.createElement("button");
-    b.type="button";b.className="slot"+(state.revealed[i]?" on":"")+(state.cur===i&&state.started&&!state.opened&&!$("#view-card").hidden?" cur":"");
-    b.textContent=state.revealed[i]?c.letter:"•";
-    b.title=c.title;
+    b.type="button";
+    var released=isReleased(i),on=!!state.revealed[i];
+    b.className="slot"+(on?" on":"")+(released?"":" wait")+(state.cur===i&&state.started&&!state.opened&&!$("#view-card").hidden?" cur":"");
+    b.textContent=on?c.letter:(released?"•":"🔒");
+    b.title=on||released?c.title:("Откроется "+formatWhen(i));
+    b.setAttribute("aria-label",on?("Буква "+c.letter):released?("Карточка "+(i+1)):("Закрыта, откроется "+formatWhen(i)));
     b.addEventListener("click",function(){
-      if(state.opened){show("view-lock");return;}
-      state.cur=i;save();route();
+      if(state.opened){show("view-gift");renderGift();return;}
+      state.cur=i;save();show("view-card");renderCard();renderLetters();
     });
     box.appendChild(b);
   });
-  var n=nRevealed();
-  var t;
-  if(state.opened)t="Сейф открыт! Подарок ваш 🎁";
-  else if(allRevealed())t="Код собран! Откройте сейф 🔓";
-  else t="Открыто карточек: "+n+" из 8"+(n?" · буквы: "+CARDS.map(function(c,i){return state.revealed[i]?c.letter:"·";}).join(" "):"");
-  $("#progtext").textContent=t;
+  var n=nRevealed(),txt,nx=nextReleased(),day=now().getDay();
+  if(state.opened)txt="Сейф открыт! Подарок ваш 🎁";
+  else if(allRevealed())txt="Код собран! Откройте сейф 🔓";
+  else if(nx===0)txt="Первая карточка откроется "+formatWhen(0);
+  else if(day===0||day===6){
+    txt="Сегодня выходной. Можно пройти пропущенные карточки."+(nx>=0?" Следующая — "+formatWhen(nx)+".":"");
+    if(n)txt+=" Буквы: "+CARDS.map(function(c,i){return state.revealed[i]?c.letter:"·";}).join(" ");
+  }else{
+    txt="Открыто карточек: "+n+" из 8";
+    if(n)txt+=" · буквы: "+CARDS.map(function(c,i){return state.revealed[i]?c.letter:"·";}).join(" ");
+    if(nx>=0)txt+=" · следующая "+formatWhen(nx);
+  }
+  $("#progtext").textContent=txt;
 }
 
 var foilCtl=null;
@@ -653,10 +637,39 @@ function Foil(canvas,onReveal){
 }
 
 function renderCard(){
-  var i=state.cur,c=CARDS[i],unlocked=isUnlocked(i),revealed=!!state.revealed[i];
+  stopCount();
+  var i=state.cur,c=CARDS[i],released=isReleased(i),unlocked=isUnlocked(i),revealed=!!state.revealed[i];
+  var dayL=$("#dayLock");
+  $("#cardNum").textContent="Карточка "+(i+1)+" из 8";
+  if(!released){
+    $("#cardAira").textContent="Эта карточка ещё спит. Она откроется "+formatWhen(i)+" — ровно в полночь по вашему времени. Пропущенные дни можно открыть позже.";
+    $("#cardIcon").textContent="🔒";
+    $("#cardTitle").textContent="Пока закрыта";
+    dayL.hidden=false;
+    $("#dayWhen").textContent="Откроется "+formatWhen(i);
+    var tick=function(){
+      var left=unlockDate(i).getTime()-now().getTime();
+      $("#dayCount").textContent=fmtLeft(left);
+      if(left<=0){stopCount();renderCard();renderLetters();}
+    };
+    tick();
+    countTimer=setInterval(tick,1000);
+    $("#quizBox").hidden=true;$("#quizBox").innerHTML="";
+    $("#okMsg").classList.remove("show");
+    $("#scratchBox").style.display="none";
+    $("#scratchHint").style.display="none";
+    $("#gotLetter").className="got";
+    if(foilCtl){foilCtl.destroy();foilCtl=null;}
+    $("#foil").hidden=true;
+    $("#prevBtn").disabled=(i===0);
+    $("#nextBtn").textContent="Дальше →";
+    $("#nextBtn").disabled=(i===7);
+    return;
+  }
+  dayL.hidden=true;
+  $("#scratchBox").style.display="";
   $("#cardAira").textContent=c.aira;
   $("#cardIcon").textContent=c.icon;
-  $("#cardNum").textContent="Карточка "+(i+1)+" из 8";
   $("#cardTitle").textContent=c.title;
   var qb=$("#quizBox");
   $("#okMsg").classList.toggle("show",unlocked&&!!c.quiz&&!revealed);
@@ -702,7 +715,8 @@ function renderCard(){
   else got.className="got";
   $("#prevBtn").disabled=(i===0);
   if(allRevealed()){$("#nextBtn").textContent="К сейфу →";$("#nextBtn").disabled=false;}
-  else{$("#nextBtn").textContent="Дальше →";$("#nextBtn").disabled=!revealed;}
+  else if(!revealed){$("#nextBtn").textContent="Дальше →";$("#nextBtn").disabled=true;}
+  else{$("#nextBtn").textContent="Дальше →";$("#nextBtn").disabled=(i===7);}
 }
 
 function onRevealed(i){
@@ -714,7 +728,7 @@ function onRevealed(i){
   $("#scratchHint").style.display="none";
   $("#okMsg").classList.remove("show");
   if(allRevealed()){$("#nextBtn").textContent="К сейфу →";$("#nextBtn").disabled=false;toast("Код собран! Можно открывать сейф");}
-  else{$("#nextBtn").disabled=false;}
+  else{$("#nextBtn").textContent="Дальше →";$("#nextBtn").disabled=(i===7);if(!isReleased(i+1)&&i<7)toast("Буква ваша! Следующая карточка — "+formatWhen(i+1));}
   renderLetters();
 }
 
@@ -745,7 +759,21 @@ function tryUnlock(){
   }
 }
 
-function renderGift(){$("#giftPaper").innerHTML=giftHTML();}
+function hasReanimator(){return REANIMATOR_URL&&REANIMATOR_URL!=="#";}
+function renderGift(){
+  var btn=$("#reanimatorBtn"),soon=$("#reanimatorSoon"),ok=hasReanimator();
+  if(ok){
+    btn.href=REANIMATOR_URL;btn.setAttribute("target","_blank");btn.setAttribute("rel","noopener");
+    btn.classList.remove("disabled");btn.setAttribute("aria-disabled","false");
+    btn.textContent="🧪 Открыть Реаниматор урока";
+    soon.hidden=true;
+  }else{
+    btn.href="#";btn.removeAttribute("target");
+    btn.classList.add("disabled");btn.setAttribute("aria-disabled","true");
+    btn.textContent="🧪 Ссылка скоро появится";
+    soon.hidden=false;
+  }
+}
 
 function route(){
   renderLetters();
@@ -767,34 +795,10 @@ function resetGame(){
   window.scrollTo(0,0);
 }
 
-function fallbackCopy(t){
-  var ta=document.createElement("textarea");
-  ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";
-  document.body.appendChild(ta);ta.select();
-  var ok=false;try{ok=document.execCommand("copy");}catch(e){}
-  ta.remove();
-  toast(ok?"Скопировано ✨":"Не получилось скопировать — выделите текст вручную");
-  if(ok)stat("gift");
-}
-function copyGift(){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(GIFT_TXT).then(function(){toast("Скопировано ✨");stat("gift");},function(){fallbackCopy(GIFT_TXT);});
-  }else fallbackCopy(GIFT_TXT);
-}
-function downloadGift(){
-  try{
-    var blob=new Blob([GIFT_TXT],{type:"text/plain;charset=utf-8"});
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="Шпаргалка_геймификатора.txt";
-    document.body.appendChild(a);a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-    stat("gift");toast("Файл скачивается…");
-  }catch(e){copyGift();}
-}
-
 $("#startBtn").addEventListener("click",function(){
-  state.started=true;save();stat("started");
+  state.started=true;
+  if(!state.opened&&!allRevealed())state.cur=firstPlayable();
+  save();stat("started");
   if(state.opened){show("view-gift");renderGift();}
   else if(allRevealed()){show("view-lock");renderLock();}
   else{show("view-card");renderCard();}
@@ -803,24 +807,28 @@ $("#startBtn").addEventListener("click",function(){
 });
 $("#prevBtn").addEventListener("click",function(){if(state.cur>0){state.cur--;save();renderCard();renderLetters();window.scrollTo(0,0);}});
 $("#nextBtn").addEventListener("click",function(){
-  if(allRevealed()&&state.cur===7){location.hash="lock";show("view-lock");renderLock();window.scrollTo(0,0);return;}
-  if(allRevealed()&&state.revealed[state.cur]&&state.cur===CARDS.length-1){show("view-lock");renderLock();window.scrollTo(0,0);return;}
-  if(allRevealed()&&$("#nextBtn").textContent.indexOf("сейф")>=0){show("view-lock");renderLock();window.scrollTo(0,0);return;}
-  if(state.cur<7&&state.revealed[state.cur]){state.cur++;save();renderCard();renderLetters();window.scrollTo(0,0);}
+  if(allRevealed()&&($("#nextBtn").textContent.indexOf("сейф")>=0||state.cur===7)){location.hash="lock";show("view-lock");renderLock();window.scrollTo(0,0);return;}
+  if(state.cur<7&&(state.revealed[state.cur]||!isReleased(state.cur))){state.cur++;save();renderCard();renderLetters();window.scrollTo(0,0);}
 });
 $("#backToCards").addEventListener("click",function(){show("view-card");renderCard();window.scrollTo(0,0);});
 $("#unlockBtn").addEventListener("click",tryUnlock);
 $("#codeInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();tryUnlock();}});
-$("#downloadBtn").addEventListener("click",downloadGift);
-$("#copyBtn").addEventListener("click",copyGift);
-$("#printBtn").addEventListener("click",function(){stat("gift");window.print();});
+$("#reanimatorBtn").addEventListener("click",function(e){
+  if(!hasReanimator()){e.preventDefault();return;}
+  stat("gift");
+});
 $("#konvertLink").addEventListener("click",function(){stat("konvert");});
 $("#resetBtn").addEventListener("click",resetGame);
 $("#resetBtn2").addEventListener("click",resetGame);
 
 stat("opened");
+if(PREVIEW_ALL){try{localStorage.setItem("gf-scratch-nocount","1");}catch(e){}}
 if(state.started){
-  $("#startBtn").textContent=state.opened?"🎁 Открыть подарок":(allRevealed()?"🔓 К сейфу":"🔑 Продолжить квест");
+  var label;
+  if(state.opened)label="🎁 Открыть подарок";
+  else if(allRevealed())label="🔓 К сейфу";
+  else label="🔑 Продолжить квест";
+  $("#startBtn").textContent=label;
 }
 var st=state.started;state.started=false;route();state.started=st;
 })();
