@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сейф геймификатора — скретч-квест для учителей с Айрой</title>
+<meta name="description" content="Сотрите золотой слой на восьми карточках, соберите код и откройте сейф. Внутри — шпаргалка геймификатора: 10 механик, промпты для ИИ и чек-лист «игра или фантик».">
+<meta name="theme-color" content="#140b30">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamify-guru.github.io/haunted-school/scratch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://gamify-guru.github.io/haunted-school/scratch/">
+<meta property="og:title" content="Сейф геймификатора — скретч-квест с Айрой">
+<meta property="og:description" content="Сотрите золотой слой, соберите код и откройте шпаргалку геймификатора. Для учителей любых предметов.">
+<meta property="og:image" content="https://gamify-guru.github.io/haunted-school/scratch/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сейф геймификатора — скретч-квест с Айрой">
+<meta name="twitter:description" content="Сотрите золотой слой, соберите код и откройте шпаргалку геймификатора.">
+<meta name="twitter:image" content="https://gamify-guru.github.io/haunted-school/scratch/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🔐%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+@font-face{font-family:"Eskal";src:url(fonts/eskal.woff2) format("woff2"),url(fonts/eskal.ttf) format("truetype");font-display:swap}
+:root{
+  --bg:#140b30; --bg2:#22124d; --card:#2a1760; --card2:#341d73;
+  --violet:#8b5cf6; --lilac:#c4b5fd; --orange:#ff8a1f; --orange2:#ffb347;
+  --gold:#ffd166; --text:#f5efff; --muted:#c9bfe8; --ok:#7ee0a8; --no:#ff7b8a;
+  --r:18px; --safe-top:env(safe-area-inset-top,0px); --safe-bot:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%;background:var(--bg)}
+html{height:100%;height:100dvh}
+body{
+  font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text); background:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% -10%, rgba(139,92,246,.35), transparent 55%),
+    radial-gradient(ellipse at 100% 30%, rgba(255,138,31,.12), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgba(255,209,102,.08), transparent 50%);
+  background-attachment:fixed; min-height:100vh; min-height:100dvh;
+  line-height:1.5; font-size:16px;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:var(--safe-bot);
+  touch-action:pan-y;
+}
+h1,.slab{font-family:Lobster,Nunito,cursive;font-weight:400;letter-spacing:.3px}
+h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800}
+a{color:var(--orange2)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px calc(28px + var(--safe-bot))}
+button,input{font-family:inherit}
+button{font-size:16px;cursor:pointer;color:inherit}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:14px;padding:14px 22px;font-weight:800;
+  background:linear-gradient(180deg,var(--orange2),var(--orange));color:#2b1300;
+  box-shadow:0 6px 0 #b85a0c,0 10px 24px rgba(255,138,31,.35);
+  transition:transform .1s,box-shadow .1s; text-decoration:none; min-height:48px;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b85a0c}
+.btn[disabled]{opacity:.45;filter:grayscale(.5);cursor:default;transform:none}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(196,181,253,.45)}
+.btn.ghost:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(196,181,253,.45)}
+.btn.wide{width:100%}
+.btn.small{padding:10px 14px;font-size:15px;border-radius:12px;min-height:44px;box-shadow:0 4px 0 #b85a0c,0 8px 16px rgba(255,138,31,.28)}
+.btn.ok{background:linear-gradient(180deg,#9af0bf,var(--ok));color:#07331c;box-shadow:0 6px 0 #2a8a58,0 10px 24px rgba(126,224,168,.28)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:140px}
+
+#topbar{position:sticky;top:0;z-index:50;background:rgba(20,11,48,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(196,181,253,.15);display:none;padding-top:var(--safe-top)}
+#topbar .in{max-width:580px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px}
+#letters{flex:1;display:flex;gap:4px}
+.slot{flex:1;height:36px;border-radius:8px;background:rgba(255,255,255,.07);border:0;padding:0;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--muted);min-width:0}
+.slot.on{background:linear-gradient(180deg,var(--gold),#e9a93a);color:#3a2300;box-shadow:0 2px 0 #b8860b}
+.slot.cur{box-shadow:inset 0 0 0 2px var(--orange2);color:var(--text)}
+.slot.on.cur{box-shadow:inset 0 0 0 2px #fff}
+.iconbtn{background:rgba(255,255,255,.08);border:0;border-radius:10px;width:40px;height:36px;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--text)}
+#progtext{font-size:12px;color:var(--muted);max-width:580px;margin:0 auto;padding:4px 16px 0}
+
+.hero{margin:0 -16px;position:relative}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;mask-image:linear-gradient(180deg,#000 72%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.4px;color:var(--gold);background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);padding:4px 10px;border-radius:99px;margin-top:-4px}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:12px 0 10px;color:#fff;text-shadow:0 2px 18px rgba(255,138,31,.45)}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);margin:0 0 16px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 20px}
+.fact{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 6px;text-align:center;font-size:13px;color:var(--muted)}
+.fact b{display:block;font-size:22px;color:var(--gold);font-weight:800}
+
+.aira{display:flex;gap:10px;align-items:flex-start;margin:12px 0 16px}
+.ava{flex:none;width:52px;height:52px;border-radius:50%;background:#2a1760 url(img/aira.jpg) center/cover no-repeat;box-shadow:0 0 0 2px var(--violet),0 0 16px rgba(139,92,246,.6)}
+.bubble{background:#f7f1ff;color:#2a1650;border-radius:4px 18px 18px 18px;padding:11px 14px;font-size:15.5px;position:relative;flex:1;min-width:0}
+.bubble b{color:#6b2fd6}
+.bubble .name{font-size:12px;font-weight:800;color:#8b5cf6;display:block;margin-bottom:2px}
+.fine{color:var(--muted);font-size:13px;text-align:center;margin:14px 0 0}
+
+.cardhead{display:flex;align-items:center;gap:12px;margin:14px 0 8px}
+.cardicon{font-size:28px;width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,var(--card2),var(--bg2));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(196,181,253,.2),0 6px 20px rgba(0,0,0,.35);flex:none}
+.cardhead small{display:block;color:var(--orange2);font-size:13px;font-weight:700}
+.cardhead h2{margin:0;font-size:22px;line-height:1.2}
+
+.quiz{background:linear-gradient(170deg,var(--card),var(--bg2));border-radius:var(--r);padding:14px 14px 12px;margin:10px 0 14px;box-shadow:0 0 0 1px rgba(196,181,253,.16)}
+.quiz p{margin:0 0 10px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.07);border:0;border-radius:12px;padding:12px 14px;margin:0 0 8px;font-weight:700;line-height:1.35;min-height:48px;box-shadow:inset 0 0 0 1.5px rgba(196,181,253,.25)}
+.opt:last-child{margin-bottom:0}
+.opt:active{background:rgba(255,255,255,.12)}
+.opt.right{background:rgba(126,224,168,.2);box-shadow:inset 0 0 0 2px var(--ok);color:#d9ffea}
+.opt.wrong{background:rgba(255,123,138,.16);box-shadow:inset 0 0 0 2px var(--no)}
+.quiz .why{font-size:14px;color:var(--muted);margin:8px 0 0;display:none}
+.quiz .why.show{display:block}
+.okmsg{display:none;background:rgba(126,224,168,.15);color:#d9ffea;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-weight:700}
+.okmsg.show{display:block}
+
+.scratch{
+  position:relative;border-radius:18px;overflow:hidden;min-height:250px;
+  background:linear-gradient(180deg,#3f2286,#241456);
+  box-shadow:0 0 0 2px rgba(255,209,102,.4),0 10px 28px rgba(0,0,0,.35);
+  margin:8px 0 14px;
+}
+.scratch-under{padding:20px 16px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:250px;justify-content:center}
+.rune{font-size:clamp(72px,22vw,120px);line-height:1;font-weight:900;color:var(--gold);text-shadow:0 0 24px rgba(255,209,102,.55),0 4px 0 #8a5a08;margin:0 0 6px}
+.ins-title{font-weight:800;font-size:17px;margin:0 0 6px;color:#fff}
+.ins-body{margin:0;color:var(--lilac);font-size:15.5px;max-width:42em}
+.scratch canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  touch-action:none;cursor:grab;z-index:2;border-radius:inherit;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.scratch canvas.busy{cursor:grabbing}
+.scratch.revealed canvas,.scratch.locked canvas{pointer-events:none}
+.scratch.revealed canvas{opacity:0;transition:opacity .25s}
+.locklayer{display:none;position:absolute;inset:0;z-index:3;background:rgba(18,8,40,.55);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:16px;color:#fff;font-weight:800}
+.scratch.locked .locklayer{display:flex}
+.locklayer span{font-size:36px;display:block;margin-bottom:6px}
+.scratch-hint{text-align:center;color:var(--muted);font-size:13px;margin:-6px 0 12px}
+.got{display:none;text-align:center;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:10px;margin:0 0 12px;font-weight:800;color:var(--gold)}
+.got.show{display:block}
+
+.nav{display:flex;gap:8px;margin:8px 0 20px}
+.nav .btn{flex:1}
+
+.lockpic{margin:8px -16px 8px;position:relative}
+.lockpic img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent)}
+.slots8{display:flex;gap:5px;margin:8px 0 12px;justify-content:center}
+.slots8 i{flex:1;max-width:44px;height:48px;border-radius:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(196,181,253,.3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:var(--gold)}
+#codeInput{
+  width:100%;border:0;border-radius:14px;padding:14px 12px;font-size:22px;font-weight:800;
+  letter-spacing:.18em;text-align:center;text-transform:uppercase;color:#2a1650;background:#f7f1ff;
+  box-shadow:inset 0 0 0 2px rgba(196,181,253,.5);margin:0 0 12px;caret-color:var(--violet);
+}
+#codeInput:focus{outline:0;box-shadow:inset 0 0 0 2px var(--orange2)}
+.lockerr{display:none;color:var(--no);font-weight:700;text-align:center;margin:-4px 0 10px}
+.lockerr.show{display:block}
+.yourletters{text-align:center;color:var(--muted);font-size:14px;margin:0 0 12px}
+.yourletters b{color:var(--gold);letter-spacing:.2em;font-size:16px}
+
+.paper-wrap{position:relative;margin:8px 0 14px}
+.paper{background:#fffaf0;color:#2a1650;border-radius:16px;padding:16px 16px 20px;max-height:min(52vh,440px);overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.25);margin:0;font-size:14.5px;line-height:1.45;-webkit-overflow-scrolling:touch}
+.paper h3{margin:12px 0 8px;font-size:16px;color:#6b2fd6}
+.paper h3:first-child{margin-top:0}
+.paper p,.paper li{margin:0 0 8px}
+.paper ol,.paper ul{margin:0 0 8px;padding-left:1.2em}
+.soft{color:var(--muted);font-size:15.5px}
+.cta{background:linear-gradient(170deg,var(--card),var(--bg2));border-radius:var(--r);padding:16px;margin:16px 0;box-shadow:0 0 0 1px rgba(196,181,253,.16)}
+.cta a.btn{margin-top:10px}
+
+#toast{position:fixed;left:50%;bottom:calc(18px + var(--safe-bot));transform:translateX(-50%) translateY(calc(100% + 40px));background:#2a1650;color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .25s,opacity .2s;max-width:90%;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+
+.shake{animation:shake .42s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.rune.pop{animation:pop .45s}
+
+@media (prefers-reduced-motion:reduce){
+  .shake,.rune.pop,#toast{animation:none;transition:none}
+  .btn:active{transform:none}
+}
+@media (min-width:700px){
+  .wrap{padding-top:8px}
+  h1{font-size:52px}
+  .scratch,.scratch-under{min-height:280px}
+}
+@media print{
+  body{background:#fff;color:#222;padding:0}
+  #topbar,.noprint,.hero,.lockpic,.btn,.aira,.kicker,.facts,.fine,#toast{display:none!important}
+  .paper{max-height:none;overflow:visible;box-shadow:none;background:#fff;color:#111}
+  h1,h2{color:#111;text-shadow:none}
+}
+</style>
+</head>
+<body>
+<div id="toast" role="status"></div>
+
+<header id="topbar">
+  <div class="in">
+    <div id="letters" aria-label="Собранные буквы"></div>
+    <button type="button" class="iconbtn" id="resetBtn" title="Начать заново" aria-label="Начать заново">↺</button>
+  </div>
+  <p id="progtext"></p>
+</header>
+
+<main class="wrap">
+  <section id="view-start">
+    <div class="hero"><img src="img/hero.jpg" width="1200" height="675" alt="Айра показывает фиолетовый сейф и золотые скретч-карточки"></div>
+    <span class="kicker">скретч-квест · 8–12 минут</span>
+    <h1>Сейф <span>геймификатора</span></h1>
+    <p class="lead">Сотрите золотой слой на восьми карточках, соберите код и откройте сейф. Внутри — шпаргалка для урока на любом предмете.</p>
+    <div class="facts">
+      <div class="fact"><b>8</b>карточек</div>
+      <div class="fact"><b>1</b>код от сейфа</div>
+      <div class="fact"><b>🎁</b>подарок внутри</div>
+    </div>
+    <div class="aira">
+      <div class="ava" role="img" aria-label="Айра"></div>
+      <div class="bubble"><span class="name">Айра</span>Я спрятала в сейфе шпаргалку геймификатора: 10 механик, промпты для ИИ и чек-лист «игра или фантик». Код — под золотым слоем. На некоторых карточках сначала будет короткий вопрос, и только потом слой можно стереть. Проведите пальцем по золоту — и буква станет вашей.</div>
+    </div>
+    <button type="button" class="btn wide" id="startBtn">🔑 Начать квест</button>
+    <p class="fine">Прогресс сохранится на этом устройстве. Можно остановиться и вернуться позже.</p>
+  </section>
+
+  <section id="view-card" hidden>
+    <div class="aira"><div class="ava" role="img" aria-label="Айра"></div><div class="bubble"><span class="name">Айра</span><span id="cardAira"></span></div></div>
+    <div class="cardhead">
+      <div class="cardicon" id="cardIcon"></div>
+      <div><small id="cardNum"></small><h2 id="cardTitle"></h2></div>
+    </div>
+    <div id="quizBox" class="quiz" hidden></div>
+    <div id="okMsg" class="okmsg">Верно! Теперь сотрите золотой слой — под ним буква кода.</div>
+    <div id="scratchBox" class="scratch">
+      <div class="scratch-under" id="scratchUnder"></div>
+      <canvas id="foil" aria-label="Золотой слой. Сотрите пальцем или мышкой"></canvas>
+      <div class="locklayer" id="lockLayer"><span>🔒</span>Сначала ответьте на вопрос — тогда слой можно будет стереть</div>
+    </div>
+    <p class="scratch-hint" id="scratchHint">Сотрите слой пальцем или мышкой. Когда откроется больше половины, он спадёт сам.</p>
+    <div class="got" id="gotLetter"></div>
+    <div class="nav">
+      <button type="button" class="btn ghost small" id="prevBtn">← Назад</button>
+      <button type="button" class="btn small" id="nextBtn">Дальше →</button>
+    </div>
+  </section>
+
+  <section id="view-lock" hidden>
+    <div class="lockpic"><img src="img/safe.jpg" width="960" height="720" alt="Айра держит палец у губ рядом с фиолетовым сейфом"></div>
+    <span class="kicker">финал</span>
+    <h1>Откройте <span>сейф</span></h1>
+    <div class="aira">
+      <div class="ava" role="img" aria-label="Айра"></div>
+      <div class="bubble"><span class="name">Айра</span>Все буквы собраны! Введите слово целиком — и сейф откроется. Подсказка уже у вас на карточках.</div>
+    </div>
+    <div class="slots8" id="typeSlots" aria-hidden="true"></div>
+    <p class="yourletters">Ваши буквы: <b id="hintLetters"></b></p>
+    <label for="codeInput" class="fine" style="display:block;margin:0 0 6px">Код из восьми букв</label>
+    <input id="codeInput" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="________">
+    <p class="lockerr" id="lockErr">Не тот код. Посмотрите буквы на карточках ещё раз.</p>
+    <button type="button" class="btn wide" id="unlockBtn">🔓 Открыть сейф</button>
+    <button type="button" class="btn ghost wide" id="backToCards" style="margin-top:10px">← К карточкам</button>
+  </section>
+
+  <section id="view-gift" hidden>
+    <div class="hero"><img src="img/gift.jpg" width="1200" height="675" alt="Айра протягивает светящийся конверт с свитком"></div>
+    <span class="kicker">подарок открыт</span>
+    <h1>Шпаргалка <span>геймификатора</span></h1>
+    <div class="aira">
+      <div class="ava" role="img" aria-label="Айра"></div>
+      <div class="bubble"><span class="name">Айра</span>Ура, сейф открыт! Забирайте шпаргалку: её можно скачать файлом или скопировать целиком — на случай, если в Telegram скачивание не сработает.</div>
+    </div>
+    <div class="row noprint">
+      <button type="button" class="btn small" id="downloadBtn">⬇️ Скачать .txt</button>
+      <button type="button" class="btn ghost small" id="copyBtn">📋 Скопировать всё</button>
+    </div>
+    <button type="button" class="btn ghost wide small noprint" id="printBtn" style="margin-top:8px">🖨️ Печать</button>
+    <p class="fine noprint" id="paperHint" style="margin:0 0 6px">Полный текст — в файле или по кнопке «Скопировать». Превью ниже можно пролистать ↓</p>
+    <div class="paper-wrap"><div class="paper" id="giftPaper"></div></div>
+
+    <div class="cta">
+      <p class="soft" style="margin:0">А если захочется придумать такую игру под свой урок — у меня для вас есть ещё один секретный конверт ✉️ Внутри одно задание: превратить скучную тему в сценарий эмоции и получить готовый запрос для ИИ. Бесплатно и без кода.</p>
+      <a class="btn wide" id="konvertLink" href="https://gamify-guru.github.io/haunted-school/konvert0/">Открыть Конверт №0 →</a>
+    </div>
+    <p class="soft">Подписывайтесь на канал «Геймификация без фантика» и присылайте его коллегам: <a href="https://t.me/game_kwest" target="_blank" rel="noopener">t.me/game_kwest</a></p>
+    <button type="button" class="btn ghost wide noprint" id="resetBtn2" style="margin-top:8px">↺ Начать заново</button>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var KEY="gf-scratch-v1";
+var WORD="МЕХАНИКА";
+var STAT_NS="gamify-guru-scratch",STAT_API="https://abacus.jasoncameron.dev/hit/",STAT_MEM={};
+function stat(ev){try{
+  if(/[?&]nocount\b/.test(location.search)){try{localStorage.setItem("gf-scratch-nocount","1");}catch(e){}}
+  var off=false;try{off=localStorage.getItem("gf-scratch-nocount")==="1";}catch(e){}
+  if(off)return;
+  var f="gf-scratch-stat-"+ev;if(STAT_MEM[f])return;STAT_MEM[f]=1;
+  try{if(localStorage.getItem(f))return;localStorage.setItem(f,"1");}catch(e){}
+  var u=STAT_API+STAT_NS+"/"+ev;
+  if(window.fetch){fetch(u,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",keepalive:true,referrerPolicy:"no-referrer"}).catch(function(){});}
+  else{var i=new Image();i.referrerPolicy="no-referrer";i.src=u;}
+}catch(e){}}
+
+var CARDS=[
+  {letter:"М",icon:"🎬",title:"Сюжетная завязка за 1 минуту",
+    aira:"Начнём с завязки. Сотрите слой — под ним первая буква и формула, которой я сама пользуюсь.",
+    insTitle:"Формула завязки",
+    ins:"Роль + проблема + ограничение по времени. Не «решите упражнения», а «вы — исследователи: из учебника пропала глава, у вас 12 минут, чтобы восстановить её». Работает на любом предмете: меняются только роль и пропажа.",
+    quiz:null},
+  {letter:"Е",icon:"⚖️",title:"Игра или фантик?",
+    aira:"На этой карточке буква откроется, только если вы верно отличите игру от фантика.",
+    insTitle:"Это был фантик",
+    ins:"Звёзды и рейтинг — обёртка вокруг упражнений. Нет цели, в которую хочется играть, нет выбора и нет истории. Чтобы превратить это в игру, дайте миссию (например, «успеть расшифровать послание») и пусть звёзды станут ключами к следующему шагу, а не очками на доске.",
+    quiz:{q:"За каждое верное упражнение ученик получает звезду. В конце урока у кого больше звёзд — тот победил. Что это?",
+      opts:[
+        {t:"Игра: есть соревнование и награда",ok:false,why:"Соревнование само по себе не делает игру. Здесь звёзды ни на что не влияют, кроме рейтинга."},
+        {t:"Фантик: обёртка вокруг упражнений",ok:true}
+      ]}},
+  {letter:"Х",icon:"🔀",title:"Информационный разрыв",
+    aira:"Любимая механика для любого предмета. Сотрите слой и заберите букву — и рабочий приём.",
+    insTitle:"Дайте парам разные половины данных",
+    ins:"Карточка А — условие, карточка Б — таблица, формула или список слов. Поодиночке задачу не решить: ученикам придётся разговаривать. Так в работу включается язык, смысл и сотрудничество, а не только «заполни пропуск».",
+    quiz:null},
+  {letter:"А",icon:"🎁",title:"Награда, которая работает",
+    aira:"Какая награда запомнится надолго? Выберите вариант — и слой можно будет стереть.",
+    insTitle:"Статус, выбор или доступ",
+    ins:"Хорошая награда даёт возможность, а не ещё одну наклейку. Право выбрать следующее задание, стать хранителем тайны класса, задать вопрос «от лица эксперта» или открыть секретную подсказку команде — вот что работает.",
+    quiz:{q:"Какая награда скорее сработает и не превратится в фантик?",
+      opts:[
+        {t:"Ещё пять наклеек в дневник и место на «доске лучших»",ok:false,why:"Наклейки быстро надоедают и не связаны с ходом урока."},
+        {t:"Право выбрать следующее задание или стать хранителем тайны класса",ok:true}
+      ]}},
+  {letter:"Н",icon:"🔮",title:"Тайна, которую узнают только в конце",
+    aira:"Спрячьте финальный смысл. Сотрите слой — там буква и приём «улика за уликой».",
+    insTitle:"Каждое задание — улика",
+    ins:"Ученики до конца не знают, зачем все детали. Каждое задание открывает букву, фрагмент карты или кусочек правила. В финале складывается целое: слово, вывод урока или «почему так работает». Любопытство держит внимание дольше, чем обещание оценки.",
+    quiz:null},
+  {letter:"И",icon:"🎯",title:"Цель, которую хочется достичь",
+    aira:"Учебная цель должна спрятаться внутри цели, в которую хочется играть. Сначала — короткий выбор.",
+    insTitle:"Миссия вместо «решите 10 примеров»",
+    ins:"«За 12 минут расшифруйте послание, иначе экспедиция не успеет выйти» — здесь, чтобы победить, всё равно нужно решить те же примеры. Но ученик хочет спасти экспедицию, а не закрыть номер в учебнике. Сформулируйте миссию первым предложением урока.",
+    quiz:{q:"Какая формулировка лучше запускает действие?",
+      opts:[
+        {t:"Решите 10 примеров по новой теме. Кто быстрее — тот молодец.",ok:false,why:"Это темп и объём, но не цель, в которую хочется играть."},
+        {t:"За 12 минут расшифруйте послание, иначе экспедиция не успеет выйти.",ok:true}
+      ]}},
+  {letter:"К",icon:"🧭",title:"Выбор и действие ученика",
+    aira:"В настоящей игре ученик влияет на ход. Сотрите слой — там буква и простой способ дать развилку.",
+    insTitle:"Два маршрута к одной цели",
+    ins:"Предложите развилку: «пойдёте через лабораторию или через архив?» Оба пути ведут к одной учебной цели, но с разными заданиями. Даже маленькая развилка создаёт ощущение «это моя игра», а не «мы снова идём по пунктам плана».",
+    quiz:null},
+  {letter:"А",icon:"✅",title:"Три признака настоящей игры",
+    aira:"Последняя буква — за верный ответ. Что из этого отличает игру от фантика?",
+    insTitle:"Цель, выбор, тайна",
+    ins:"Три признака настоящей игры: 1) цель, которую хочется достичь; 2) выбор и действие ученика; 3) тайна или история. Баллы, бейджи и рейтинги сами по себе — фантик. Если они служат миссии (например, баллы — это ключи от двери), тогда они становятся механикой.",
+    quiz:{q:"Что из этого — признак настоящей игры, а не фантика?",
+      opts:[
+        {t:"Рейтинг лучших учеников на доске",ok:false,why:"Рейтинг часто стыдит слабых и не создаёт игру."},
+        {t:"Ученик делает выбор, который меняет маршрут",ok:true},
+        {t:"Красивые бейджи за каждое выполненное упражнение",ok:false,why:"Бейдж без влияния на ход урока — типичный фантик."}
+      ]}}
+];
+
+var GIFT_TXT="ШПАРГАЛКА ГЕЙМИФИКАТОРА\nот Айры и канала «Геймификация без фантика»\nhttps://t.me/game_kwest\n\n"+
+"=== 10 МЕХАНИК С ПРИМЕРОМ ДЛЯ ЛЮБОГО ПРЕДМЕТА ===\n\n"+
+"1. Сюжетная завязка\n"+
+"Суть: роль + проблема + ограничение по времени.\n"+
+"Пример: «Вы — архивариусы. Из учебника исчезла важная глава. За 15 минут восстановите её по уцелевшим фрагментам.»\n"+
+"Работает на любом предмете: вместо «решите задания» появляется миссия.\n\n"+
+"2. Информационный разрыв\n"+
+"Суть: у разных учеников — разные куски данных. Чтобы решить задачу, нужно обмениваться информацией.\n"+
+"Пример: паре выдаёте карточку А и карточку Б. На А — условие, на Б — таблица, формула или список слов. Поодиночке задачу не решить.\n\n"+
+"3. Сбор кода / рун\n"+
+"Суть: каждое задание даёт букву, цифру или фрагмент карты. В конце складывается слово, пароль или вывод урока.\n"+
+"Пример: 6 заданий → слово «ПРИЧИНА», «ЭНЕРГИЯ» или «ДОКАЗАТЕЛЬСТВО».\n\n"+
+"4. Тайна, которая раскрывается в конце\n"+
+"Суть: ученики до конца не знают, зачем все детали. Финал собирает смысл.\n"+
+"Пример: каждая задача — «улика». В конце класс формулирует правило, вывод или мораль истории.\n\n"+
+"5. Выбор и развилка\n"+
+"Суть: ученик влияет на маршрут. Два способа решить одну учебную задачу.\n"+
+"Пример: «Пойдёте через лабораторию или через архив?» Оба пути ведут к одной цели, но с разными заданиями.\n\n"+
+"6. Соревнование с общей целью\n"+
+"Суть: не «кто кого победил», а «успеем ли мы вместе».\n"+
+"Пример: класс против таймера, «шторма» или «закрывающейся двери». Личный вклад виден, но побеждает команда.\n\n"+
+"7. Роль и ответственность\n"+
+"Суть: у ученика есть должность, от которой зависит общий результат.\n"+
+"Пример: капитан, шифровальщик, хранитель времени, докладчик. Роли можно менять от задания к заданию.\n\n"+
+"8. Награда, которая работает\n"+
+"Суть: награда = статус, выбор или доступ, а не ещё одна наклейка.\n"+
+"Пример: право выбрать следующее задание, стать хранителем тайны, задать вопрос «от лица эксперта», пропустить одно техническое действие.\n\n"+
+"9. Ограниченный ресурс\n"+
+"Суть: подсказки, попытки или «ключи» выдаются дозированно. Приходится решать, когда их тратить.\n"+
+"Пример: у команды 3 подсказки на весь урок. Использование подсказки — тоже учебное решение.\n\n"+
+"10. Прогрессия, которую видно\n"+
+"Суть: ученик видит, как продвигается к цели (шкала, карта, открывающиеся комнаты).\n"+
+"Пример: карта острова, на которой загораются точки; сейф, в который падают цифры кода.\n\n"+
+"=== 5 ПРОМПТОВ ДЛЯ ИИ ===\n\n"+
+"1. Сценарий эмоции\n"+
+"«Я учитель [предмет, класс]. Тема урока: [тема]. Учебная цель: [что ученик должен уметь к концу]. Придумай завязку игрового урока по формуле «роль + проблема + ограничение по времени». Предложи 3 варианта разной эмоциональной окраски: любопытство, азарт, «мы спасаем». Без баллов, бейджей и рейтингов. Пиши коротко, на русском.»\n\n"+
+"2. Информационный разрыв\n"+
+"«Сделай задание с информационным разрывом по теме [тема] для [класс]. Нужны карточки А и Б: на каждой — разная часть данных, поодиночке задачу не решить. Добавь инструкцию для учителя, как раздать и сколько минут дать на обмен.»\n\n"+
+"3. Квест из 5 комнат\n"+
+"«Придумай мини-квест из 5 комнат по теме [тема]. Учебная цель: [цель]. Каждая комната — одно короткое задание и одна буква итогового слова. Слово должно быть связано с темой. Для каждой комнаты напиши: название, задание, правильный ответ, букву. В конце — как обсудить смысл слова.»\n\n"+
+"4. Игра или фантик — проверка замысла\n"+
+"«Вот идея урока: [описание]. Разбери её как методист: это игра или фантик? Проверь три признака настоящей игры: 1) цель, которую хочется достичь; 2) выбор и действие ученика; 3) тайна или история. Если это фантик, предложи, как переделать идею, не меняя учебную цель.»\n\n"+
+"5. Награды и роли\n"+
+"«Для урока по теме [тема] предложи 6 ролей для учеников и 8 наград, которые дают статус, выбор или доступ (не наклейки и не дополнительные баллы). Укажи, как роль помогает достичь учебной цели.»\n\n"+
+"=== ЧЕК-ЛИСТ «ИГРА ИЛИ ФАНТИК?» ===\n\n"+
+"Перед уроком задайте себе 7 вопросов. Если «да» хотя бы на 5 — вы ближе к игре.\n\n"+
+"[ ] У ученика есть цель, которую хочется достичь, а не только «получить оценку»?\n"+
+"[ ] Эта цель связана с учебной (чтобы выиграть, нужно именно знать и уметь тему)?\n"+
+"[ ] У ученика есть выбор или действие, которое влияет на ход?\n"+
+"[ ] Есть история, тайна или роль — а не только баллы и бейджи?\n"+
+"[ ] Награда даёт статус, выбор или доступ, а не ещё одну наклейку?\n"+
+"[ ] Прогресс видно (карта, код, открытые комнаты)?\n"+
+"[ ] Можно пройти и получить удовольствие даже без соревнования «кто первый»?\n\n"+
+"Красные флажки фантика:\n"+
+"— баллы ни на что не влияют, кроме рейтинга;\n"+
+"— «игра» начинается после того, как вся теория уже сдана;\n"+
+"— один правильный путь, без выбора;\n"+
+"— награда не связана с тем, что ученик делал.\n\n"+
+"Канал «Геймификация без фантика»: https://t.me/game_kwest\n"+
+"Ещё одно задание — Конверт №0: https://gamify-guru.github.io/haunted-school/konvert0/\n";
+
+function giftHTML(){
+  return "<h3>10 механик с примером для любого предмета</h3>"+
+    "<ol>"+
+    "<li><b>Сюжетная завязка.</b> Роль + проблема + ограничение по времени. «Вы — архивариусы. Из учебника исчезла глава. За 15 минут восстановите её.»</li>"+
+    "<li><b>Информационный разрыв.</b> Паре выдаёте карточки А и Б с разными данными. Поодиночке задачу не решить.</li>"+
+    "<li><b>Сбор кода / рун.</b> Каждое задание даёт букву или фрагмент. В конце складывается слово или вывод урока.</li>"+
+    "<li><b>Тайна в финале.</b> Каждая задача — улика. В конце класс формулирует правило или смысл истории.</li>"+
+    "<li><b>Выбор и развилка.</b> «Лаборатория или архив?» Оба пути ведут к одной учебной цели, но с разными заданиями.</li>"+
+    "<li><b>Соревнование с общей целью.</b> Не «кто кого», а «успеем ли мы вместе» — класс против таймера или «шторма».</li>"+
+    "<li><b>Роль и ответственность.</b> Капитан, шифровальщик, хранитель времени, докладчик. Роль влияет на общий результат.</li>"+
+    "<li><b>Награда, которая работает.</b> Статус, выбор или доступ: стать хранителем тайны, выбрать следующее задание.</li>"+
+    "<li><b>Ограниченный ресурс.</b> Три подсказки на весь урок. Решать, когда их тратить, — тоже учебное действие.</li>"+
+    "<li><b>Прогрессия, которую видно.</b> Карта, шкала, комнаты, сейф с кодом — ученик видит, как идёт к цели.</li>"+
+    "</ol>"+
+    "<h3>5 промптов для ИИ</h3>"+
+    "<p>Полный текст каждого промпта — в скачанном или скопированном файле. Кратко:</p>"+
+    "<ol>"+
+    "<li>Сценарий эмоции: завязка по формуле «роль + проблема + время», три эмоциональных окраски, без баллов и бейджей.</li>"+
+    "<li>Информационный разрыв: карточки А и Б по вашей теме, инструкция, сколько минут дать на обмен.</li>"+
+    "<li>Квест из 5 комнат: задания, ответы и буквы итогового слова, плюс как обсудить смысл слова.</li>"+
+    "<li>Проверка замысла: «это игра или фантик?» по трём признакам и переделка, если это фантик.</li>"+
+    "<li>Роли и награды: 6 ролей и 8 наград со статусом, выбором или доступом, без наклеек.</li>"+
+    "</ol>"+
+    "<h3>Чек-лист «игра или фантик?»</h3>"+
+    "<p>Если «да» хотя бы на 5 вопросов из 7 — вы ближе к игре.</p>"+
+    "<ul>"+
+    "<li>У ученика есть цель, которую хочется достичь, а не только «получить оценку»?</li>"+
+    "<li>Эта цель связана с учебной (чтобы выиграть, нужно знать и уметь тему)?</li>"+
+    "<li>У ученика есть выбор или действие, которое влияет на ход?</li>"+
+    "<li>Есть история, тайна или роль — а не только баллы и бейджи?</li>"+
+    "<li>Награда даёт статус, выбор или доступ, а не ещё одну наклейку?</li>"+
+    "<li>Прогресс видно (карта, код, открытые комнаты)?</li>"+
+    "<li>Можно пройти и получить удовольствие даже без соревнования «кто первый»?</li>"+
+    "</ul>"+
+    "<p>Красные флажки фантика: баллы ни на что не влияют, кроме рейтинга; «игра» начинается, когда теория уже сдана; один путь без выбора; награда не связана с тем, что ученик делал.</p>";
+}
+
+function emptyState(){return {started:false,cur:0,unlocked:[0,0,0,0,0,0,0,0],revealed:[0,0,0,0,0,0,0,0],opened:false};}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.revealed&&s.revealed.length===8)return s;}catch(e){}return emptyState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var state=load();
+
+function $(s,r){return (r||document).querySelector(s);}
+function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function show(id){
+  ["view-start","view-card","view-lock","view-gift"].forEach(function(v){var el=$( "#"+v);if(el)el.hidden=(v!==id);});
+  $("#topbar").style.display=(id==="view-start")?"none":"block";
+  if(id==="view-lock"||id==="view-gift"||id==="view-start")hideToast();
+  if(id!=="view-start")renderLetters();
+}
+function hideToast(){var x=$("#toast");x.classList.remove("show");clearTimeout(x._t);}
+function toast(t){var x=$("#toast");x.textContent=t;x.classList.add("show");clearTimeout(x._t);x._t=setTimeout(function(){x.classList.remove("show");},1800);}
+function shake(n){n.classList.remove("shake");void n.offsetWidth;n.classList.add("shake");setTimeout(function(){n.classList.remove("shake");},420);}
+function norm(s){return (s||"").toUpperCase().replace(/Ё/g,"Е").replace(/[^А-ЯA-Z]/g,"");}
+function nRevealed(){return state.revealed.reduce(function(a,b){return a+b;},0);}
+function allRevealed(){return nRevealed()===8;}
+function isUnlocked(i){var c=CARDS[i];return !c.quiz||!!state.unlocked[i];}
+
+function renderLetters(){
+  var box=$("#letters");box.innerHTML="";
+  CARDS.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="slot"+(state.revealed[i]?" on":"")+(state.cur===i&&state.started&&!state.opened&&!$("#view-card").hidden?" cur":"");
+    b.textContent=state.revealed[i]?c.letter:"•";
+    b.title=c.title;
+    b.addEventListener("click",function(){
+      if(state.opened){show("view-lock");return;}
+      state.cur=i;save();route();
+    });
+    box.appendChild(b);
+  });
+  var n=nRevealed();
+  var t;
+  if(state.opened)t="Сейф открыт! Подарок ваш 🎁";
+  else if(allRevealed())t="Код собран! Откройте сейф 🔓";
+  else t="Открыто карточек: "+n+" из 8"+(n?" · буквы: "+CARDS.map(function(c,i){return state.revealed[i]?c.letter:"·";}).join(" "):"");
+  $("#progtext").textContent=t;
+}
+
+var foilCtl=null;
+function Foil(canvas,onReveal){
+  var self=this,ctx=canvas.getContext("2d",{willReadFrequently:true});
+  var drawing=false,last=null,revealed=false,ro=null,checkT=0,dirty=false;
+  function measure(){
+    var p=canvas.parentElement,r=p.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2.5);
+    return {w:Math.max(1,Math.round(r.width*dpr)),h:Math.max(1,Math.round(r.height*dpr)),cssW:r.width,cssH:r.height};
+  }
+  function size(preserve){
+    var m=measure();
+    if(m.cssW<8||m.cssH<8)return false;
+    if(canvas.width===m.w&&canvas.height===m.h)return false;
+    var prev=null,pw=canvas.width,ph=canvas.height;
+    if(preserve&&dirty&&pw>1&&ph>1){
+      try{prev=document.createElement("canvas");prev.width=pw;prev.height=ph;prev.getContext("2d").drawImage(canvas,0,0);}catch(e){prev=null;}
+    }
+    canvas.width=m.w;canvas.height=m.h;
+    if(prev){ctx.globalCompositeOperation="source-over";ctx.drawImage(prev,0,0,m.w,m.h);return false;}
+    return true;
+  }
+  function paint(){
+    var w=canvas.width,h=canvas.height;
+    var g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,"#f8e7b0");g.addColorStop(.2,"#e0b44a");g.addColorStop(.42,"#fff1c0");
+    g.addColorStop(.63,"#c4922c");g.addColorStop(.82,"#f3d78a");g.addColorStop(1,"#a67c28");
+    ctx.globalCompositeOperation="source-over";
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.globalAlpha=.16;ctx.strokeStyle="#fff8dc";ctx.lineWidth=Math.max(1,w/420);
+    var step=Math.max(7,w/55);
+    for(var i=-h;i<w+h;i+=step){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+h,h);ctx.stroke();}
+    ctx.restore();
+    var n=Math.floor(w*h/70),s=Math.max(1.2,w/360);
+    for(var k=0;k<n;k++){
+      var x=Math.random()*w,y=Math.random()*h,c=Math.random();
+      ctx.fillStyle=c>.5?"rgba(255,255,240,"+(0.12+Math.random()*0.28)+")":"rgba(80,40,0,"+(0.12+Math.random()*0.22)+")";
+      ctx.fillRect(x,y,s,s);
+    }
+    ctx.strokeStyle="rgba(90,50,0,.45)";ctx.lineWidth=Math.max(4,w*0.014);
+    ctx.strokeRect(w*0.03,h*0.045,w*0.94,h*0.91);
+    ctx.strokeStyle="rgba(255,236,180,.35)";ctx.lineWidth=Math.max(2,w*0.007);
+    ctx.strokeRect(w*0.048,h*0.065,w*0.904,h*0.87);
+    ctx.fillStyle="rgba(90,45,0,.72)";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="800 "+Math.round(Math.min(w,h)*0.11)+"px Nunito,sans-serif";
+    ctx.fillText("СОТРИ СЛОЙ",w/2,h/2-Math.round(h*0.07));
+    ctx.font="700 "+Math.round(Math.min(w,h)*0.055)+"px Nunito,sans-serif";
+    ctx.fillStyle="rgba(90,45,0,.55)";
+    ctx.fillText("пальцем или мышкой",w/2,h/2+Math.round(h*0.08));
+  }
+  function pos(e){
+    var r=canvas.getBoundingClientRect(),x,y;
+    if(e.touches&&e.touches.length){x=e.touches[0].clientX;y=e.touches[0].clientY;}
+    else if(e.changedTouches&&e.changedTouches.length){x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;}
+    else{x=e.clientX;y=e.clientY;}
+    return {x:(x-r.left)*(canvas.width/Math.max(1,r.width)),y:(y-r.top)*(canvas.height/Math.max(1,r.height))};
+  }
+  function stroke(p){
+    var rad=Math.max(22,canvas.width*0.048);
+    ctx.globalCompositeOperation="destination-out";
+    ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=rad*2;
+    ctx.beginPath();
+    if(last){ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);}
+    else{ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+0.01,p.y);}
+    ctx.stroke();
+    ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fill();
+    last=p;dirty=true;
+  }
+  function down(e){
+    if(revealed)return;
+    e.preventDefault();
+    drawing=true;last=null;
+    if(e.pointerId!=null&&canvas.setPointerCapture){try{canvas.setPointerCapture(e.pointerId);}catch(err){}}
+    stroke(pos(e));canvas.classList.add("busy");
+  }
+  function move(e){
+    if(!drawing||revealed)return;
+    e.preventDefault();
+    stroke(pos(e));
+    var now=Date.now();
+    if(now-checkT>70){checkT=now;maybe();}
+  }
+  function up(e){
+    if(!drawing)return;
+    drawing=false;last=null;canvas.classList.remove("busy");
+    if(e&&e.pointerId!=null&&canvas.releasePointerCapture){try{canvas.releasePointerCapture(e.pointerId);}catch(err){}}
+    maybe();
+  }
+  function maybe(){
+    if(revealed)return;
+    var data=ctx.getImageData(0,0,canvas.width,canvas.height).data,clear=0,total=0;
+    for(var i=3;i<data.length;i+=16){total++;if(data[i]<128)clear++;}
+    if(total&&clear/total>=0.58)self.reveal();
+  }
+  self.reveal=function(){
+    if(revealed)return;
+    revealed=true;drawing=false;
+    var t=0;
+    (function fade(){
+      t+=0.14;
+      ctx.globalCompositeOperation="destination-out";
+      ctx.fillStyle="rgba(0,0,0,"+Math.min(1,t)+")";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      if(t<1.15)requestAnimationFrame(fade);
+      else{canvas.style.opacity="0";if(onReveal)onReveal();}
+    })();
+  };
+  function onWin(){if(!revealed&&size(true))paint();}
+  var opts={passive:false};
+  canvas.addEventListener("pointerdown",down,opts);
+  canvas.addEventListener("pointermove",move,opts);
+  canvas.addEventListener("pointerup",up,opts);
+  canvas.addEventListener("pointercancel",up,opts);
+  canvas.addEventListener("lostpointercapture",up,opts);
+  if(!window.PointerEvent){
+    canvas.addEventListener("touchstart",down,opts);
+    canvas.addEventListener("touchmove",move,opts);
+    canvas.addEventListener("touchend",up,opts);
+    canvas.addEventListener("mousedown",down,opts);
+    document.addEventListener("mousemove",move,opts);
+    document.addEventListener("mouseup",up,opts);
+  }
+  canvas.addEventListener("contextmenu",function(e){e.preventDefault();});
+  self.destroy=function(){
+    canvas.style.opacity="";canvas.classList.remove("busy");
+    canvas.removeEventListener("pointerdown",down,opts);
+    canvas.removeEventListener("pointermove",move,opts);
+    canvas.removeEventListener("pointerup",up,opts);
+    canvas.removeEventListener("pointercancel",up,opts);
+    canvas.removeEventListener("lostpointercapture",up,opts);
+    if(ro)ro.disconnect();
+    window.removeEventListener("resize",onWin);
+  };
+  canvas.style.opacity="1";
+  function initPaint(){
+    if(revealed)return;
+    if(measure().cssW<8){requestAnimationFrame(initPaint);return;}
+    if(size(true))paint();
+    else if(!dirty)paint();
+  }
+  initPaint();
+  if(window.ResizeObserver){
+    ro=new ResizeObserver(function(){if(!revealed&&size(true))paint();});
+    ro.observe(canvas.parentElement);
+  }
+  window.addEventListener("resize",onWin);
+}
+
+function renderCard(){
+  var i=state.cur,c=CARDS[i],unlocked=isUnlocked(i),revealed=!!state.revealed[i];
+  $("#cardAira").textContent=c.aira;
+  $("#cardIcon").textContent=c.icon;
+  $("#cardNum").textContent="Карточка "+(i+1)+" из 8";
+  $("#cardTitle").textContent=c.title;
+  var qb=$("#quizBox");
+  $("#okMsg").classList.toggle("show",unlocked&&!!c.quiz&&!revealed);
+  if(c.quiz&&!unlocked){
+    qb.hidden=false;
+    qb.innerHTML="<p>"+c.quiz.q+"</p>"+c.quiz.opts.map(function(o,j){
+      return '<button type="button" class="opt" data-i="'+j+'">'+o.t+"</button>";
+    }).join("")+'<p class="why" id="quizWhy"></p>';
+    $all(".opt",qb).forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var opt=c.quiz.opts[+btn.getAttribute("data-i")];
+        var why=$("#quizWhy",qb);
+        if(opt.ok){
+          btn.classList.add("right");
+          state.unlocked[i]=1;save();
+          setTimeout(function(){renderCard();},280);
+        }else{
+          btn.classList.add("wrong");btn.disabled=true;
+          shake(qb);
+          why.textContent=opt.why||"Не совсем. Попробуйте ещё раз.";
+          why.classList.add("show");
+        }
+      });
+    });
+  }else{
+    qb.hidden=true;qb.innerHTML="";
+  }
+  $("#scratchUnder").innerHTML='<div class="rune" id="rune">'+c.letter+'</div><div class="ins-title">'+c.insTitle+"</div><p class=\"ins-body\">"+c.ins+"</p>";
+  var box=$("#scratchBox");
+  box.className="scratch"+(revealed?" revealed":"")+(unlocked?"":" locked");
+  var canvas=$("#foil");
+  if(foilCtl){foilCtl.destroy();foilCtl=null;}
+  canvas.style.opacity="";
+  if(unlocked&&!revealed){
+    canvas.hidden=false;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){foilCtl=new Foil(canvas,function(){onRevealed(i);});});});
+  }else{
+    canvas.hidden=true;
+  }
+  $("#scratchHint").style.display=(unlocked&&!revealed)?"":"none";
+  var got=$("#gotLetter");
+  if(revealed){got.className="got show";got.textContent="Буква «"+c.letter+"» у вас!";var r=$("#rune");if(r){r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");}}
+  else got.className="got";
+  $("#prevBtn").disabled=(i===0);
+  if(allRevealed()){$("#nextBtn").textContent="К сейфу →";$("#nextBtn").disabled=false;}
+  else{$("#nextBtn").textContent="Дальше →";$("#nextBtn").disabled=!revealed;}
+}
+
+function onRevealed(i){
+  if(state.revealed[i])return;
+  state.revealed[i]=1;save();
+  var box=$("#scratchBox");box.classList.add("revealed");
+  var got=$("#gotLetter");got.className="got show";got.textContent="Буква «"+CARDS[i].letter+"» у вас!";
+  var r=$("#rune");if(r){r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");}
+  $("#scratchHint").style.display="none";
+  $("#okMsg").classList.remove("show");
+  if(allRevealed()){$("#nextBtn").textContent="К сейфу →";$("#nextBtn").disabled=false;toast("Код собран! Можно открывать сейф");}
+  else{$("#nextBtn").disabled=false;}
+  renderLetters();
+}
+
+function renderLock(){
+  $("#hintLetters").textContent=CARDS.map(function(c){return c.letter;}).join(" ");
+  var slots=$("#typeSlots");slots.innerHTML="";
+  for(var k=0;k<8;k++){var i=document.createElement("i");i.textContent="";slots.appendChild(i);}
+  var inp=$("#codeInput");
+  function paintSlots(){
+    var v=norm(inp.value);
+    $all("i",slots).forEach(function(el,idx){el.textContent=v[idx]||"";});
+  }
+  inp.value=inp.value||"";
+  paintSlots();
+  inp.oninput=function(){inp.value=norm(inp.value).slice(0,8);paintSlots();$("#lockErr").classList.remove("show");};
+}
+
+function tryUnlock(){
+  var v=norm($("#codeInput").value);
+  if(v===WORD){
+    state.opened=true;save();stat("finished");
+    toast("Сейф открыт! 🎉");
+    route();
+  }else{
+    $("#lockErr").classList.add("show");
+    shake($("#codeInput"));
+    shake($("#typeSlots"));
+  }
+}
+
+function renderGift(){$("#giftPaper").innerHTML=giftHTML();}
+
+function route(){
+  renderLetters();
+  if(!state.started){show("view-start");return;}
+  if(state.opened){show("view-gift");renderGift();return;}
+  if(allRevealed()&&location.hash==="#lock"){show("view-lock");renderLock();return;}
+  if(allRevealed()&&$("#view-lock")&&document.activeElement===$("#codeInput")){show("view-lock");return;}
+  show("view-card");renderCard();
+}
+
+function resetGame(){
+  if(!confirm("Начать заново? Прогресс на этом устройстве сбросится."))return;
+  if(foilCtl){foilCtl.destroy();foilCtl=null;}
+  state=emptyState();save();
+  $("#codeInput").value="";
+  $("#startBtn").textContent="🔑 Начать квест";
+  location.hash="";
+  route();
+  window.scrollTo(0,0);
+}
+
+function fallbackCopy(t){
+  var ta=document.createElement("textarea");
+  ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  ta.remove();
+  toast(ok?"Скопировано ✨":"Не получилось скопировать — выделите текст вручную");
+  if(ok)stat("gift");
+}
+function copyGift(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(GIFT_TXT).then(function(){toast("Скопировано ✨");stat("gift");},function(){fallbackCopy(GIFT_TXT);});
+  }else fallbackCopy(GIFT_TXT);
+}
+function downloadGift(){
+  try{
+    var blob=new Blob([GIFT_TXT],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="Шпаргалка_геймификатора.txt";
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    stat("gift");toast("Файл скачивается…");
+  }catch(e){copyGift();}
+}
+
+$("#startBtn").addEventListener("click",function(){
+  state.started=true;save();stat("started");
+  if(state.opened){show("view-gift");renderGift();}
+  else if(allRevealed()){show("view-lock");renderLock();}
+  else{show("view-card");renderCard();}
+  renderLetters();
+  window.scrollTo(0,0);
+});
+$("#prevBtn").addEventListener("click",function(){if(state.cur>0){state.cur--;save();renderCard();renderLetters();window.scrollTo(0,0);}});
+$("#nextBtn").addEventListener("click",function(){
+  if(allRevealed()&&state.cur===7){location.hash="lock";show("view-lock");renderLock();window.scrollTo(0,0);return;}
+  if(allRevealed()&&state.revealed[state.cur]&&state.cur===CARDS.length-1){show("view-lock");renderLock();window.scrollTo(0,0);return;}
+  if(allRevealed()&&$("#nextBtn").textContent.indexOf("сейф")>=0){show("view-lock");renderLock();window.scrollTo(0,0);return;}
+  if(state.cur<7&&state.revealed[state.cur]){state.cur++;save();renderCard();renderLetters();window.scrollTo(0,0);}
+});
+$("#backToCards").addEventListener("click",function(){show("view-card");renderCard();window.scrollTo(0,0);});
+$("#unlockBtn").addEventListener("click",tryUnlock);
+$("#codeInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();tryUnlock();}});
+$("#downloadBtn").addEventListener("click",downloadGift);
+$("#copyBtn").addEventListener("click",copyGift);
+$("#printBtn").addEventListener("click",function(){stat("gift");window.print();});
+$("#konvertLink").addEventListener("click",function(){stat("konvert");});
+$("#resetBtn").addEventListener("click",resetGame);
+$("#resetBtn2").addEventListener("click",resetGame);
+
+stat("opened");
+if(state.started){
+  $("#startBtn").textContent=state.opened?"🎁 Открыть подарок":(allRevealed()?"🔓 К сейфу":"🔑 Продолжить квест");
+}
+var st=state.started;state.started=false;route();state.started=st;
+})();
+</script>
+</body>
+</html>
