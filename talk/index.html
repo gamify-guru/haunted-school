@@ -151,7 +151,7 @@ td:first-child{font-weight:900;color:var(--gold);white-space:nowrap}
 .res .phone{height:420px}.res .phone img{height:100%;object-fit:cover;object-position:top}
 .gift{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
 /* notes */
-#notes{display:none!important;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(920px,94vw);background:rgba(10,6,28,.94);border:2px solid var(--gold);border-radius:16px;padding:14px 20px;font-size:19px;line-height:1.45;z-index:100;display:none;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#notes{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(920px,94vw);background:rgba(10,6,28,.94);border:2px solid var(--gold);border-radius:16px;padding:14px 20px;font-size:19px;line-height:1.45;z-index:100;display:none;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #notes.on{display:block}
 #notes b{color:var(--gold)}
 #help{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,6,28,.9);color:var(--muted);font-size:14px;padding:6px 14px;border-radius:10px;z-index:100;opacity:0;transition:opacity .5s;pointer-events:none}
@@ -276,7 +276,7 @@ body.portrait .clues div{font-size:24px}
 <div id="vp"><div id="stage">
 <div id="bar"></div>
 
-<section class="slide full t1" data-notes="Добрый день! Меня зовут Юлия, я веду канал «Геймификация без фантика». Сегодня мы поговорим о вайбкодинге для учителей — о том, как от простой идеи дойти до готовой игры, которую можно сразу запустить на уроке. Это квест для учителей всех предметов.">
+<section class="slide full t1" data-notes="Привет! Я Юлия, автор канала «Геймификация без фантика», а это Айра — моя помощница. За час мы пройдём путь от идеи урока до настоящей игры по ссылке — без программирования.">
   <img class="bg" src="img/title.jpg" style="object-position:right center;left:150px;width:calc(100% - 150px)" alt="Айра с ноутбуком, из которого вылетают ключ, руна, замок и конверт">
   <div class="txt">
     <div class="kicker pop">Квест для учителей всех предметов</div>
@@ -286,7 +286,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide split" data-notes="Начнём сразу с игры. Перед вами сейф. Три подсказки — три цифры. Пишите ответы в чат! 1. Сколько сторон у треугольника? 2. Сколько дней в неделе? 3. Сколько слогов в слове «каникулы»? ... Отлично, код 374 — сейф открыт! Поздравляю!">
+<section class="slide split" data-notes="Сразу играем! Три подсказки — три цифры кода. Пишите код в чат, кто первый? Даём 1–2 минуты, потом открываем сейф кнопкой. Ответ: 3 (стороны треугольника), 7 (дни недели), 4 (слоги: ка-ни-ку-лы) → 374.">
   <div class="txt">
     <div class="kicker pop">Блок 1 · Вход через игру</div>
     <h2 class="pop">Сейф <span class="g">учителя</span> 🔐</h2>
@@ -305,7 +305,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/safe.jpg" alt="Айра у сейфа с кодовым замком прижимает палец к губам"></div>
 </section>
 
-<section class="slide split rev" data-notes="А теперь скажите честно: что вы почувствовали, пока отгадывали код? Интерес? Азарт? Желание успеть первым? Вот именно это ощущение мы сегодня и будем учиться создавать для учеников.">
+<section class="slide split rev" data-notes="Спросите зал: что вы почувствовали, пока открывали сейф? Соберите ответы в чате. Интерес, азарт, желание успеть первым — вот эмоции, ради которых мы делаем игры.">
   <div class="txt">
     <h2 class="pop">Что вы сейчас <span class="g">почувствовали?</span></h2>
     <div class="list">
@@ -318,7 +318,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p05.jpg" alt="Айра читает книгу, вокруг сообщения с сердечками"></div>
 </section>
 
-<section class="slide split" data-notes="Очень часто под словом «геймификация» понимают баллы, бейджи и рейтинги. Но без смысла это просто фантик: красиво шуршит и быстро надоедает. Фантик без конфеты интересен ровно один раз.">
+<section class="slide split" data-notes="Баллы и бейджи сами по себе — обёртка. Первую неделю дети радуются, потом перестают замечать. Если за наградой нет цели и истории, это фантик без конфеты.">
   <div class="txt">
     <div class="kicker pop">Блок 2 · Игра или фантик</div>
     <h2 class="pop">Баллы, бейджи, рейтинги</h2>
@@ -329,7 +329,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p12.jpg" alt="Айра скептически смотрит, рядом песочные часы"></div>
 </section>
 
-<section class="slide split rev" data-notes="У настоящей игры есть три ключевых признака: цель, которую хочется достичь; выбор и действие — ученик сам решает и делает; тайна или история — хочется узнать, что будет дальше.">
+<section class="slide split rev" data-notes="Три признака, по которым я проверяю любую «игру». Если есть цель, действие и тайна — баллы уже не нужны, ученик играет ради самой игры.">
   <div class="txt">
     <h2 class="pop">Три признака <span class="g">настоящей игры</span></h2>
     <div class="list">
@@ -341,7 +341,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p11.jpg" alt="Айра с чек-листом"></div>
 </section>
 
-<section class="slide has-badge vote2" data-notes="Давайте потренируемся. Голосуйте в чате: И — игра, Ф — фантик. «Баллы за каждый правильный ответ» — фантик. «Ученики спасают город, решая уравнения, и сами выбирают маршрут» — игра. «Рейтинг лучших в классе на стене» — фантик. «Тайное письмо от исторического персонажа с загадкой» — игра.">
+<section class="slide has-badge vote2" data-notes="Раунд 1. Читаю карточку — зал голосует в чате: «И» или «Ф». Нажимаю на карточку — открывается ответ. Проверяем по трём признакам: цель, выбор и действие, тайна или история.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <h2 class="pop">Игра или фантик? <span class="g">Раунд 1</span></h2>
   <p class="small pop" style="margin:-12px 0 18px;font-size:23px">Голосуйте в чате: <b style="color:var(--ok)">И</b> — игра, <b style="color:var(--pink)">Ф</b> — фантик. Нажмите на карточку — узнаете ответ</p>
@@ -357,7 +357,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide has-badge vote2" data-notes="Теперь с подвохом. Проверяем по трём признакам: цель, выбор и действие, тайна или история. «Бейдж за сданную домашку» — фантик. «Викторина с таймером, но без сюжета» — скорее фантик. «Класс-команда открывает новую главу истории за каждое задание» — игра. «Вы — детективы!» — а дальше обычный тест с вариантами — фантик с красивой обёрткой.">
+<section class="slide has-badge vote2" data-notes="Раунд 2 — с подвохом. Викторина с таймером даёт азарт, но без истории и выбора это ещё не игра. А «вы детективы» без связи с заданиями — сюжетная обёртка, тот же фантик.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <h2 class="pop">Раунд 2: <span class="g">с подвохом</span></h2>
   <p class="small pop" style="margin:-12px 0 18px;font-size:23px">Проверяем по трём признакам: 🎯 цель · 🕹️ выбор и действие · 🗝️ тайна или история</p>
@@ -373,7 +373,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide split rev remake" data-notes="Посмотрим, как можно превратить фантик в игру. «Баллы за каждый правильный ответ» → можно сделать так, чтобы баллы были частью сюжета: например, энергия для спасения города. «Бейдж за сданную домашку» → бейдж становится ключом или артефактом, который открывает следующий этап истории.">
+<section class="slide split rev remake" data-notes="Любой фантик можно спасти: добавляем цель, историю и действие. Нажимаю на карточку — показываю, как баллы и бейдж превращаются в игру. Спросите зал: а как бы вы переделали рейтинг на стене?">
   <div class="txt">
     <h2 class="pop">Как превратить <span class="g">фантик в&nbsp;игру</span></h2>
     <div class="list">
@@ -386,7 +386,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p08.jpg" alt="Айра с волшебным фонарём"></div>
 </section>
 
-<section class="slide split" data-notes="Самое важное правило: начинаем не с темы урока, а с эмоции. Что должен почувствовать ученик? Любопытство, азарт или чувство «Я смог!»?">
+<section class="slide split" data-notes="Главный сдвиг: планируем не «что пройти», а «что ученик почувствует». Сначала выбираем эмоцию — потом подбираем под неё задания по теме.">
   <div class="txt">
     <div class="kicker pop">Блок 3 · Сценарий эмоции</div>
     <h2 class="pop">Начинаем не с темы, <span class="g">а с эмоции</span></h2>
@@ -396,7 +396,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p02.jpg" alt="Айра открывает светящийся конверт"></div>
 </section>
 
-<section class="slide split rev" data-notes="Есть простая формула завязки: роль + проблема + время. Пример: «Вы — детективы. Школа заколдована. У вас 15 минут».">
+<section class="slide split rev" data-notes="Формула завязки из трёх частей. Роль даёт «я», проблема даёт цель, а время даёт азарт. Пример из моего квеста: детективы, заколдованная школа, 15 минут.">
   <div class="txt">
     <h2 class="pop">Формула <span class="g">завязки</span></h2>
     <div class="formula pop">
@@ -409,7 +409,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p03.jpg" alt="Айра указывает на карту на экране"></div>
 </section>
 
-<section class="slide has-badge hook" data-notes="Давайте потренируемся. Скучная тема → роль + проблема + время. Пишите свои варианты в чат! Например: Дроби — «Вы — повара. Ресторан горит. Нужно приготовить блюдо за 10 минут, считая доли ингредиентов». Past Simple — «Вы — путешественники во времени. Нужно исправить прошлое за 15 минут». Клетка — «Вы — микроскопические исследователи. Клетка под угрозой. У вас 12 минут».">
+<section class="slide has-badge hook" data-notes="Практика: зал выбирает тему, вместе придумываем роль, проблему и время — пишите варианты в чат. Если зал молчит — открываю подсказку Айры.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <h2 class="pop">Практика: <span class="g">придумаем завязку</span></h2>
   <p class="small pop" style="margin:-10px 0 22px;font-size:24px">Скучная тема → роль + проблема + время. Пишите варианты в чат!</p>
@@ -423,7 +423,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide split rev" data-notes="Идеи можно брать откуда угодно: из фильмов, книг, сериалов, любимых настольных или видеоигр, а также из игр, которые вы уже проводили на уроках.">
+<section class="slide split rev" data-notes="Новый блок: чек-поинты. Идеи не нужно придумывать с нуля — их можно взять из того, что вы и ваши ученики любят: фильмы, книги, сериалы, игры. Спросите зал: какой фильм или игру любят ваши ученики? Пишите в чат.">
   <div class="txt">
     <div class="kicker pop">Блок 4 · Чек-поинты: от идеи к игре</div>
     <h2 class="pop">Откуда берутся <span class="g">идеи?</span></h2>
@@ -438,7 +438,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/map.jpg" alt="Айра с картой, на которой отмечены фильм, книга, сериал и игры"></div>
 </section>
 
-<section class="slide has-badge srcs" data-notes="Вот как это выглядит на практике. Гарри Поттер → распределение по факультетам, зельеварение. Очень странные дела → изнанка, сообщения кодом. Монополия → покупка клеток. Шерлок → улики и дедукция. Нажимайте на карточки — посмотрим примеры.">
+<section class="slide has-badge srcs" data-notes="Четыре чек-поинта на примерах. Источник подсказывает механику, механика — задание по теме. Нажимаю на карточку — открываю, как это выглядит на уроке. Спросите зал, какие ещё источники приходят в голову.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <h2 class="pop">Источник → механика → <span class="g">задание</span></h2>
   <p class="small pop" style="margin:-12px 0 18px;font-size:23px">Нажмите на карточку — Айра покажет, как это выглядит на уроке</p>
@@ -454,7 +454,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide" data-notes="Чтобы не запутаться, есть простой маршрут из 7 шагов: 1. Источник вдохновения 2. Эмоция 3. Роль и цель 4. Механика 5. Задания по теме 6. Награда и финал 7. Промпт для ИИ → готовая игра. Маршрут готов!">
+<section class="slide" data-notes="Итог блока — маршрут из 7 чек-поинтов. Идём по порядку: источник, эмоция, роль и цель, механика, задания по теме, награда и финал. И только в конце — промпт для ИИ. Сфотографируйте этот слайд!">
   <h2 class="pop">7 чек-поинтов: <span class="g">от идеи к игре</span></h2>
   <div class="steps">
     <div class="st pop"><b>1</b><i>🎬</i>Источник вдохновения</div>
@@ -468,7 +468,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide split" data-notes="Теперь самое интересное — вайбкодинг. Вы описываете игру обычными словами, ИИ пишет код, и вы получаете готовую игру по ссылке. Программировать не нужно.">
+<section class="slide split" data-notes="Вайбкодинг — это когда вы описываете игру обычными словами, а ИИ пишет код. Ваша задача — придумать сценарий и проверить результат. Код читать не нужно.">
   <div class="txt">
     <div class="kicker pop">Блок 5 · Вайбкодинг вживую</div>
     <h2 class="pop">Что такое <span class="g">вайбкодинг</span></h2>
@@ -482,7 +482,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/demo.jpg" alt="Айра печатает на ноутбуке, над ним собирается страница из пазлов"></div>
 </section>
 
-<section class="slide has-badge" data-notes="Что нужно: ИИ-помощник в чате: Qwen, DeepSeek, ChatGPT и другие. Начать можно бесплатно. Место, где опубликовать: GitHub Pages или Netlify. Загружаете один файл index.html — и получаете ссылку, которая открывается на любом телефоне.">
+<section class="slide has-badge" data-notes="Подойдёт любой ИИ-чат, где можно начать бесплатно. Готовый файл — одна HTML-страница. Чтобы дать ученикам ссылку, страницу публикуют, например, на GitHub Pages или Netlify.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <h2 class="pop"><span class="g">Инструменты</span></h2>
   <div class="cards c2">
@@ -496,7 +496,7 @@ body.portrait .clues div{font-size:24px}
   <p class="quote pop" style="margin-top:24px;font-size:28px">Вся игра — один файл <b class="g">index.html</b></p>
 </section>
 
-<section class="slide" data-notes="Хороший запрос содержит: кто играет, сюжет, сколько комнат, какие задания, стиль и указание, что нужна одна HTML-страница. Вот пример запроса (можно скопировать и сразу использовать).">
+<section class="slide" data-notes="Шесть пунктов хорошего запроса. Пример можно скопировать кнопкой и подставить свою тему. Главное — попросить «одну HTML-страницу», тогда всё будет в одном файле.">
   <h2 class="pop">Структура <span class="g">хорошего запроса</span></h2>
   <div class="p12" style="display:grid;grid-template-columns:350px 1fr;gap:34px;align-items:start">
     <div class="checks pop">
@@ -515,7 +515,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide full" data-notes="Сейчас покажу магию в прямом эфире: запрос → код → игра в браузере.">
+<section class="slide full" data-notes="Переключаюсь на демонстрацию экрана: вставляю запрос в ИИ-чат, получаю код, сохраняю как index.html и открываю в браузере. Комментирую вслух, что происходит.">
   <img class="bg" src="img/p07.jpg" alt="Айра в студии с микрофоном и кольцевой лампой" style="object-position:right top">
   <div class="txt">
     <div class="kicker pop">● Живая демонстрация</div>
@@ -524,7 +524,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide" data-notes="Вот как может выглядеть готовая игра: таймер, комнаты-задания, проверка ответа, буквы-награды, сюжет и роль. Одна страница, один запрос — и урок превращается в приключение. Ещё один пример из моей практики — квест «Побег из заколдованной школы».">
+<section class="slide" data-notes="Так может выглядеть результат вайбкодинга: страница с сюжетом, комнатами-заданиями, проверкой ответа, наградой-буквой и таймером. Всё это ИИ делает по одному запросу. Если хотите посмотреть живой пример — мой квест по QR-коду справа.">
   <h2 class="pop">Результат: <span class="g">как это может выглядеть</span></h2>
   <div class="resgrid">
     <div class="mock pop">
@@ -545,7 +545,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide split" data-notes="Если что-то не нравится — просто попросите словами: «Сделай кнопки крупнее», «Добавь таймер на 15 минут», «Поменяй ответ во 2-й комнате на 3/4».">
+<section class="slide split" data-notes="Первая версия почти никогда не идеальна — и это нормально. Правим тоже словами: короткая просьба в тот же чат, ИИ присылает новую версию.">
   <div class="txt">
     <h2 class="pop">Как <span class="g">поправить</span></h2>
     <p class="lead pop" style="font-size:28px">Просто попросите словами:</p>
@@ -558,7 +558,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p08.jpg" alt="Айра с фонарём, рядом значок обновления"></div>
 </section>
 
-<section class="slide split rev" data-notes="Как раздать ученикам: ссылка (GitHub Pages или Netlify), QR-код на экране класса — дети наводят камеру и сразу в игре, сообщение в чат класса — можно играть и дома.">
+<section class="slide split rev" data-notes="Три способа раздать игру: ссылка, QR-код на экране — дети сканируют телефоном, или сообщение в чат класса, чтобы пройти дома.">
   <div class="txt">
     <h2 class="pop">Как <span class="g">поделиться</span></h2>
     <div class="list">
@@ -570,7 +570,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p09.jpg" alt="Айра у волшебной двери, из которой вылетают конверты"></div>
 </section>
 
-<section class="slide split" data-notes="Одна из готовых механик — шифры и руны. Задание → буква-руна → слово-код. Подходит к любому предмету: слово-код может быть ключом к теме урока.">
+<section class="slide split" data-notes="Механика «Шифры и руны»: за каждое решённое задание ученик получает букву, в конце собирает слово. Например, из 8 букв складывается слово ОТКРЫТИЕ — ключ к теме урока.">
   <div class="txt">
     <div class="kicker pop">Блок 6 · Готовые механики</div>
     <h2 class="pop">Шифры <span class="g">и руны</span></h2>
@@ -585,7 +585,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p01.jpg" alt="Айра с лупой и магическими карточками"></div>
 </section>
 
-<section class="slide split rev p18" data-notes="Ещё две удобные механики: Замок с кодом: ответы задач становятся цифрами кода (математика, физика, история). Найди предмет фонариком: экран тёмный, ученик светит и ищет (биология, география, языки).">
+<section class="slide split rev p18" data-notes="Ещё две любимые механики. Замок: ответы задач — это цифры кода. Фонарик: экран тёмный, ученик водит пальцем и ищет предмет — отлично для картинок и схем.">
   <div class="txt">
     <h2 class="pop">Замок с кодом <span class="g">и&nbsp;фонарик</span></h2>
     <div class="list">
@@ -596,7 +596,7 @@ body.portrait .clues div{font-size:24px}
   <div class="art pop"><img src="img/p13.jpg" alt="Айра запечатывает конверт, рядом замок"></div>
 </section>
 
-<section class="slide has-badge" data-notes="Вот шпаргалка, как эти механики можно применять по разным предметам.">
+<section class="slide has-badge" data-notes="Шпаргалка: любая механика ложится на любой предмет. Выберите строку со своим предметом — и у вас уже есть идея для первой игры.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <h2 class="pop">Механика <span class="g">→ предмет</span></h2>
   <table class="pop">
@@ -608,7 +608,7 @@ body.portrait .clues div{font-size:24px}
   </table>
 </section>
 
-<section class="slide has-badge" data-notes="Что может пойти не так и как быстро починить: ИИ сломал страницу → «Верни предыдущую версию» и храните копию рабочего файла. Ответ не принимается → попросите принимать ответ в любом регистре, без пробелов, е = ё. Ссылка не открывается → подождите пару минут, проверьте адрес и имя файла index.html.">
+<section class="slide has-badge" data-notes="Честно о том, что ломается. Почти всё лечится одной фразой в тот же чат. Главное правило: храните копию рабочей версии.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <div class="kicker pop">Блок 7 · Подводные камни</div>
   <h2 class="pop">Что может <span class="g">пойти не так</span></h2>
@@ -619,7 +619,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide has-badge mar" data-notes="Если хотите пройти весь путь вместе со мной — приглашаю на марафон «5 конвертов дня». Там вайбкодинг с Айрой, база из 30 готовых промптов, личный кабинет и пошаговая инструкция.">
+<section class="slide has-badge mar" data-notes="Мягкое приглашение, без давления. Если хотите пройти весь путь от идеи до своей игры вместе со мной — есть марафон «5 конвертов дня»: пять конвертов, каждый про свой шаг. Ссылка — по QR-коду.">
   <img class="badge" src="img/avatar.jpg" alt="Айра">
   <div class="kicker pop">Хотите пройти путь вместе?</div>
   <h2 class="pop">Марафон <span class="g">«5 конвертов дня»</span></h2>
@@ -638,7 +638,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide" data-notes="А для начала — бесплатный подарок. Конверт №0. Внутри одно задание: превратите свою тему в сценарий эмоции. Ссылка на экране.">
+<section class="slide" data-notes="А начать можно прямо сегодня и бесплатно. Мой подарок вам — Конверт №0. Внутри одно задание: превратить свою тему в сценарий эмоции. Наведите камеру на QR-код — это займёт 10 минут, а у вас будет готовая завязка для первой игры.">
   <div class="kicker pop">Финал · Бесплатный первый шаг</div>
   <h2 class="pop">Ваш <span class="g">первый шаг</span> 🎁</h2>
   <div class="gift">
@@ -651,7 +651,7 @@ body.portrait .clues div{font-size:24px}
   </div>
 </section>
 
-<section class="slide full" data-notes="Спасибо большое! Вопросы?">
+<section class="slide full" data-notes="Спасибо! Отвечаю на вопросы. Всё, о чём говорили, и новые механики — в канале «Геймификация без фантика», QR-код на экране.">
   <img class="bg" src="img/thanks.jpg" alt="Айра машет рукой, вокруг золотые конверты">
   <div class="txt">
     <h1 class="pop">Спасибо! <span class="g">Вопросы?</span></h1>
@@ -667,7 +667,7 @@ body.portrait .clues div{font-size:24px}
 <div id="hud"><button id="prevBtn" aria-label="Назад">‹</button><span id="count">1 / 28</span><button id="nextBtn" aria-label="Вперёд">›</button></div>
 </div></div>
 <div id="notes"></div>
-<div id="help">← → / пробел — листать · F — полный экран · S — открыть заметки докладчика</div>
+<div id="help">← → / пробел — листать · F — полный экран · S — заметки</div>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide')), N=slides.length, cur=0;
@@ -682,13 +682,8 @@ body.portrait .clues div{font-size:24px}
     n=Math.max(0,Math.min(N-1,n));
     slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n);});
     cur=n; bar.style.width=((n+1)/N*100)+'%'; count.textContent=(n+1)+' / '+N;
+    notes.innerHTML='<b>'+(n+1)+'.</b> '+(slides[n].getAttribute('data-notes')||'');
     if(!fromHash && location.hash!=='#'+(n+1)) history.replaceState(null,'','#'+(n+1));
-    // Update presenter notes window if open
-    if(window.notesWin && !window.notesWin.closed){
-      try{
-        window.notesWin.postMessage({type:'notes', slide:n+1, text:slides[n].getAttribute('data-notes')||''}, '*');
-      }catch(e){}
-    }
   }
   function fromHash(){var m=parseInt((location.hash||'').replace(/\D/g,''),10);go(isNaN(m)?0:m-1,true);}
   window.deck={go:go,get cur(){return cur},N:N};
@@ -701,7 +696,7 @@ body.portrait .clues div{font-size:24px}
     else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'||k==='Backspace'){e.preventDefault();prev();}
     else if(k==='Home'){go(0)} else if(k==='End'){go(N-1)}
     else if(k==='f'||k==='F'||k==='а'||k==='А'){fs()}
-    else if(k==='s'||k==='S'||k==='ы'||k==='Ы'){openNotesWindow()}
+    else if(k==='s'||k==='S'||k==='ы'||k==='Ы'){notes.classList.toggle('on')}
   });
   window.addEventListener('hashchange',fromHash);
   window.addEventListener('resize',fit);
@@ -736,36 +731,10 @@ body.portrait .clues div{font-size:24px}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
     b.blur();
   };
-
-  var notesWin = null;
-  function openNotesWindow(){
-    if(notesWin && !notesWin.closed){ notesWin.focus(); return; }
-    notesWin = window.open('', 'SpeakerNotes', 'width=720,height=520,menubar=no,toolbar=no,location=no,status=no,resizable=yes');
-    if(!notesWin){ alert('Разрешите всплывающие окна, чтобы открыть заметки докладчика'); return; }
-    window.notesWin = notesWin;
-    var style = 'body{margin:0;background:#0f0827;color:#fff;font-family:Nunito,system-ui,sans-serif;padding:28px 32px;}'
-              + 'h1{font-size:28px;margin:0 0 18px;color:#ffd166;}'
-              + '#text{font-size:22px;line-height:1.5;white-space:pre-wrap;}'
-              + '.ctrls{margin-top:24px;display:flex;gap:12px;}'
-              + 'button{padding:10px 20px;font-size:18px;border:0;border-radius:10px;background:#ff8a1f;color:#2b1300;font-weight:800;cursor:pointer;}';
-    notesWin.document.write('<!DOCTYPE html><html><head><title>Заметки докладчика</title><style>'+style+'</style></head><body>'
-      + '<h1>Заметки · слайд <span id="num">1</span></h1>'
-      + '<div id="text">Загрузка...</div>'
-      + '<div class="ctrls"><button onclick="opener.deck.go(opener.deck.cur-1)">← Назад</button><button onclick="opener.deck.go(opener.deck.cur+1)">Вперёд →</button></div>'
-      + '<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="notes"){document.getElementById("num").textContent=e.data.slide;document.getElementById("text").textContent=e.data.text||"(нет заметок)";}});</script>'
-      + '</body></html>');
-    notesWin.document.close();
-    // send current notes immediately
-    setTimeout(function(){
-      try{ notesWin.postMessage({type:'notes', slide:cur+1, text:slides[cur].getAttribute('data-notes')||''}, '*'); }catch(e){}
-    }, 100);
-  }
-
   fit(); fromHash();
-  // notes overlay disabled — use S to open presenter window
+  if(/[?&]notes/.test(location.search)) notes.classList.add('on');
   var hp=document.getElementById('help'); hp.classList.add('on'); setTimeout(function(){hp.classList.remove('on')},3500);
 })();
 </script>
 </body>
 </html>
-
